@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokerol TCG — Loja</title>
+<meta name="claude:search" content="Loja online de Pokémon TCG com produtos lacrados Copag, boosters, Elite Trainer Box, decks, latas e cartas avulsas. O visitante navega por categorias, filtra cartas avulsas por coleção, condição e idioma e monta um carrinho que vira um pedido para copiar. Visual claro em lavanda, rosa e roxo com selos arredondados e brilho holográfico nos cards, como uma boutique de colecionáveis.">
+<link rel="icon" href="img/logo.jpg">
+<style>
+@font-face{font-family:"Dela Gothic One";src:url(fonts/dela-gothic-one-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2");font-weight:600 700;font-display:swap}
+</style>
+<style>
+:root{color-scheme:light dark;--pink:#E5718F;--pinkd:#C9506F;--pur:#916BC3;--purd:#6B4A9E;--yel:#EFBF53;--bg:light-dark(#FBF7FD,#160E1C);--lav:light-dark(#F4ECF7,#21162A);--card:light-dark(#fff,#241A2E);--ink:light-dark(#1A1020,#F5EEF8);--mut:light-dark(#6E5F78,#BBAAC6);--line:light-dark(#E8DCEF,#3A2C46);--blush:light-dark(#FBE3EC,#3A1F2C);--sh:0 1px 2px rgba(60,30,80,.06),0 8px 24px -10px rgba(80,40,110,.18);--r:18px;--hd:"Dela Gothic One","Arial Black",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+a{color:inherit}img{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pur);outline-offset:2px;border-radius:10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;font-weight:800;text-decoration:none;cursor:pointer;background:var(--pink);color:#fff;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:hover{background:var(--pinkd);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--pur);background:transparent}
+.btn.pur{background:var(--purd)}.btn.pur:hover{background:#573a85}
+.sec{padding:64px 0}.sec h2{font-size:clamp(28px,4vw,40px)}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}.sh p{margin:6px 0 0;color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+<symbol id="i-seal" viewBox="0 0 24 24"><path d="M12 3l2.3 1.7 2.9-.1.9 2.7 2.3 1.8-.9 2.7.9 2.7-2.3 1.8-.9 2.7-2.9-.1L12 21l-2.3-1.7-2.9.1-.9-2.7-2.3-1.8.9-2.7-.9-2.7 2.3-1.8.9-2.7 2.9.1z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
+<symbol id="i-pix" viewBox="0 0 24 24"><path d="M12 2.8 21.2 12 12 21.2 2.8 12z"/><path d="m8 12 4-4 4 4-4 4z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/><path d="m7.8 5.3 8.5 4.5"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 5.6a3 3 0 0 1 0 5.8M18 14.6c1.7.6 2.7 2.2 3 4.9"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.5 2.5 6.4 7 7-4.5.6-6.4 2.5-7 7-.6-4.5-2.5-6.4-7-7 4.5-.6 6.4-2.5 7-7z"/><path d="M19 16c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7z"/><path d="M9 10.5h6M9 13.5h4"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V12M12 8v12.5"/><path d="M12 8C10.5 4 7 4 7 6s3 2 5 2zm0 0c1.5-4 5-4 5-2s-3 2-5 2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+<symbol id="i-tt" viewBox="0 0 24 24"><path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3.5c.4 2.8 2.2 4.6 5 4.8"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8M10 20v-4.5h4V20"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v10H3zM14 10h4l3 3.2v3.3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+</svg>
+
+<!-- Barra de aviso -->
+<style>
+.ann{background:var(--purd);color:#fff;font-size:14px;font-weight:600}
+.ann .wrap{display:flex;justify-content:center;align-items:center;gap:8px 28px;flex-wrap:wrap;min-height:40px;padding-block:6px;text-align:center}
+.ann span{display:inline-flex;align-items:center;gap:7px}.ann svg.i{width:17px;height:17px;color:var(--yel)}
+.ann a{color:var(--yel);font-weight:800}
+@media(max-width:640px){.ann .hide-s{display:none}}
+</style>
+<div class="ann" role="region" aria-label="Avisos">
+  <div class="wrap">
+    <span><svg class="i"><use href="#i-pix"/></svg>5% de desconto pagando no Pix</span>
+    <span class="hide-s"><svg class="i"><use href="#i-gift"/></svg>Sorteios toda meta da comunidade — <a href="#comunidade">ver metas</a></span>
+  </div>
+</div>
+
+<!-- Cabeçalho -->
+<style>
+.hdr{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.hdr .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--pur);background:#fff}
+.wm{font-family:var(--hd);font-weight:700;font-size:28px;line-height:1;letter-spacing:-.02em;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.wm .p{color:var(--pink)}.wm .r{color:var(--pur)}
+.wm small{font-size:13px;font-weight:700;letter-spacing:.06em;background:var(--yel);color:#3b2a06;padding:3px 9px 2px;border-radius:999px;transform:translateY(-4px)}
+.srch{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:0 6px 0 16px;min-height:48px;max-width:560px;width:100%;justify-self:center;transition:border-color .15s,box-shadow .15s}
+.srch:focus-within{border-color:var(--pur);box-shadow:0 0 0 4px color-mix(in srgb,var(--pur) 18%,transparent)}
+.srch svg.i{color:var(--mut)}
+.srch input{flex:1;border:0;background:none;outline:none;font-size:16px;min-height:44px}
+.srch select{border:0;background:var(--lav);border-radius:999px;min-height:36px;padding:0 10px;font-size:14px;font-weight:700;color:var(--purd)}
+.cartb{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:800;cursor:pointer}
+.cartb .n{min-width:22px;height:22px;border-radius:999px;background:var(--yel);color:#3b2a06;font-size:12.5px;display:grid;place-items:center;padding:0 6px}
+.cartb.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.08)}}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 10px}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;font-size:14.5px;font-weight:700;text-decoration:none;color:var(--mut);transition:background .15s,color .15s}
+.nav a:hover{background:var(--lav);color:var(--purd)}
+.nav a.pre{color:var(--pinkd);background:var(--blush)}
+@media(max-width:900px){.hdr .top{grid-template-columns:auto auto;gap:10px 12px;padding-block:10px}.srch{grid-column:1/-1;grid-row:2;max-width:none}.cartb{justify-self:end}}
+@media(max-width:420px){.wm{font-size:23px}.brand img{width:44px;height:44px}.cartb .t{display:none}.cartb{padding:0 14px}}
+</style>
+<header class="hdr">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#inicio" aria-label="Pokerol TCG — início">
+        <img src="img/logo.jpg" alt="Logo Pokerol TCG" width="52" height="52">
+        <span class="wm" aria-hidden="true"><span><span class="p">poke</span><span class="r">rol</span></span><small>TCG</small></span>
+      </a>
+      <form class="srch" id="gsearch" role="search">
+        <svg class="i"><use href="#i-search"/></svg>
+        <label class="sr" for="q">Buscar</label>
+        <input id="q" type="search" placeholder="Buscar cartas, boxes, coleções…" autocomplete="off">
+        <label class="sr" for="qwhere">Onde buscar</label>
+        <select id="qwhere"><option value="p">Produtos</option><option value="c">Cartas</option></select>
+      </form>
+      <button class="cartb" id="cartBtn" type="button" aria-label="Abrir carrinho">
+        <svg class="i"><use href="#i-bag"/></svg><span class="t">Carrinho</span><span class="n" id="cartCount">0</span>
+      </button>
+    </div>
+    <nav class="nav" aria-label="Categorias">
+      <a href="#produtos" data-cat="bb">Booster Box</a>
+      <a href="#produtos" data-cat="etb">Elite Trainer Box</a>
+      <a href="#produtos" data-cat="bl">Boosters &amp; Blisters</a>
+      <a href="#produtos" data-cat="dk">Decks</a>
+      <a href="#produtos" data-cat="col">Coleções/Latas</a>
+      <a href="#produtos" data-cat="ac">Acessórios Copag</a>
+      <a href="#avulsas">Cartas avulsas</a>
+      <a href="#produtos" data-cat="pre" class="pre">Pré-venda</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- Hero -->
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% 10%,color-mix(in srgb,var(--pink) 16%,transparent),transparent 60%),radial-gradient(900px 500px at 0% 100%,color-mix(in srgb,var(--pur) 16%,transparent),transparent 60%),var(--lav)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding-block:56px 64px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--purd);font-weight:800;font-size:14px;padding:7px 14px 7px 10px;border-radius:999px;box-shadow:var(--sh)}
+.tag b{background:var(--yel);color:#3b2a06;border-radius:999px;padding:1px 9px;font-size:12.5px}
+:root[data-theme=dark] .tag,.tag{color:light-dark(var(--purd),#d6c2f0)}
+.hero h1{font-size:clamp(36px,5.4vw,60px);margin:18px 0 16px;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:34em;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:14px;color:var(--mut);font-weight:600}
+.hero .meta span{display:inline-flex;align-items:center;gap:6px}.hero .meta svg.i{width:18px;height:18px;color:var(--pur)}
+.opener{position:relative;height:520px;user-select:none;-webkit-user-select:none;--cw:168px}
+.opener .floor{position:absolute;left:8%;right:8%;bottom:26px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,20,90,.22),transparent)}
+.pk{position:absolute;left:50%;top:50%;width:236px;height:390px;margin:-205px 0 0 -118px;cursor:pointer;border:0;padding:0;background:none;transition:transform .25s;filter:drop-shadow(0 26px 30px rgba(20,6,40,.55))}
+.pk:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.pk .body,.pk .cap{position:absolute;left:0;right:0;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 62%,rgba(255,255,255,.07) 0 5deg,transparent 5deg 12deg),radial-gradient(120% 70% at 50% 45%,#4B2A7A,#24123D 60%,#140A24);box-shadow:inset 22px 0 26px -10px rgba(255,255,255,.13),inset -22px 0 26px -8px rgba(0,0,0,.55)}
+.pk .cap{top:0;height:60px;border-radius:4px 4px 0 0;transition:transform .7s cubic-bezier(.3,.7,.3,1),opacity .7s;transform-origin:85% 100%}
+.pk .body{top:60px;bottom:0;border-radius:0 0 4px 4px;transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .6s;display:flex;flex-direction:column;align-items:center;color:#fff;background-position:0 -60px}
+.pk .crimp{position:absolute;left:0;right:0;height:18px;background:repeating-linear-gradient(90deg,#3A2058 0 3px,#22113A 3px 6px);z-index:2}
+.pk .crimp::after{content:"";position:absolute;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,#E5718F 0 14px,#EFBF53 14px 28px,#916BC3 28px 42px)}
+.pk .cap .crimp{top:0;clip-path:polygon(0 30%,4% 0,8% 30%,12% 0,16% 30%,20% 0,24% 30%,28% 0,32% 30%,36% 0,40% 30%,44% 0,48% 30%,52% 0,56% 30%,60% 0,64% 30%,68% 0,72% 30%,76% 0,80% 30%,84% 0,88% 30%,92% 0,96% 30%,100% 0,100% 100%,0 100%)}
+.pk .cap .crimp::after{bottom:0}
+.pk .body .crimp{bottom:0;clip-path:polygon(0 0,100% 0,100% 70%,96% 100%,92% 70%,88% 100%,84% 70%,80% 100%,76% 70%,72% 100%,68% 70%,64% 100%,60% 70%,56% 100%,52% 70%,48% 100%,44% 70%,40% 100%,36% 70%,32% 100%,28% 70%,24% 100%,20% 70%,16% 100%,12% 70%,8% 100%,4% 70%,0 100%)}
+.pk .body .crimp::after{top:0}
+.pk .gl{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 8%,rgba(255,255,255,.16) 14%,transparent 22%,transparent 78%,rgba(255,255,255,.08) 86%,transparent 92%)}
+.pk .body::after,.pk .cap::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 47%,rgba(255,220,240,.12) 52%,transparent 62%);background-size:260% 100%;animation:sheen 4s ease-in-out infinite}
+.pk .tear{position:absolute;left:10px;right:10px;top:59px;border-top:2px dashed rgba(255,255,255,.4);z-index:3;transition:opacity .3s}
+.pk .ttl{margin-top:2px;font-family:var(--hd);font-weight:700;font-size:44px;line-height:1;letter-spacing:.01em;background:linear-gradient(180deg,#FFF0A8 0%,#F7D35A 45%,#EFA93A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #B5326A) drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.pk .tcg{font-family:var(--hd);font-weight:700;font-size:17px;letter-spacing:.4em;margin:4px 0 0 .4em;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.pk .emb{position:relative;width:124px;height:124px;border-radius:50%;margin-top:18px;background:conic-gradient(#E5718F 0 25%,#916BC3 0 50%,#EFBF53 0 75%,#F6A9C2 0);box-shadow:0 0 0 4px #140A24,0 0 0 6px rgba(255,255,255,.25),0 10px 24px rgba(0,0,0,.5)}
+.pk .mc{position:absolute;width:52px;height:72px;border-radius:7px;left:50%;top:50%;border:3px solid #fff;box-shadow:0 6px 12px rgba(0,0,0,.35)}
+.pk .mc.b1{transform:translate(-78%,-52%) rotate(-14deg);background:linear-gradient(160deg,#F6A9C2,#E5718F)}
+.pk .mc.b2{transform:translate(-36%,-48%) rotate(8deg);background:linear-gradient(180deg,#6B4A9E 0 46%,#F4ECF7 46%);display:grid;place-items:start center;padding-top:6px}
+.pk .mc.b2 svg{width:30px;height:30px}
+.pk .mc.b2::after{content:"";position:absolute;left:8px;right:8px;bottom:9px;height:4px;border-radius:2px;background:#D9BECD;box-shadow:0 -7px 0 #D9BECD}
+.pk .pill{margin-top:22px;width:78%;padding:7px 0 6px;border-radius:8px;background:linear-gradient(#FFE27A,#EFBF53);box-shadow:inset 0 -3px 0 #C99A2E,0 4px 10px rgba(0,0,0,.35);font-family:var(--hd);font-weight:700;font-size:21px;letter-spacing:.18em;color:#2A1640;text-align:center}
+.pk .ed{margin-top:10px;font-size:10.5px;font-weight:800;letter-spacing:.22em;color:rgba(255,255,255,.6)}
+.hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:14px;font-weight:700;color:var(--purd);white-space:nowrap;transition:opacity .3s}
+:root[data-theme=dark] .hint{color:#d6c2f0}
+.opener.open .pk{pointer-events:none}
+.opener.open .pk .cap{transform:translate(70px,-120px) rotate(28deg);opacity:0}
+.opener.open .pk .tear{opacity:0}
+.opener.open .pk .body{transform:translateY(160px) scale(.9);opacity:0;transition-delay:.45s}
+.tc{position:absolute;left:50%;top:46%;width:var(--cw);aspect-ratio:63/88;margin:calc(var(--cw)*-.7) 0 0 calc(var(--cw)*-.5);perspective:900px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .4s;opacity:0;cursor:pointer;border:0;padding:0;background:none}
+.tc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.7,.3,1)}
+.tc.up .in{transform:rotateY(180deg)}
+.tc .f,.tc .b{position:absolute;inset:0;border-radius:calc(var(--cw)*.055);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 14px 28px -12px rgba(40,10,60,.55)}
+.tc .f{transform:rotateY(180deg);background:#ddd center/cover}
+.tc .b{background:radial-gradient(circle at 50% 42%,#F6A9C2 0,#E5718F 18%,#6B4A9E 52%,#2A1640 100%);border:calc(var(--cw)*.04) solid #F4ECF7;display:grid;place-items:center}
+.tc .b::before{content:"";position:absolute;inset:6px;border-radius:6px;border:1.5px solid rgba(239,191,83,.8)}
+.tc .b::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 22%,#fff,transparent),radial-gradient(1px 1px at 72% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 82% 70%,#fff,transparent),radial-gradient(1px 1px at 28% 78%,#fff,transparent),radial-gradient(1px 1px at 60% 86%,#fff,transparent),radial-gradient(1.2px 1.2px at 12% 50%,#fff,transparent);opacity:.9}
+.tc .b svg{width:56%;height:auto;position:relative;z-index:1;filter:drop-shadow(0 4px 10px rgba(40,10,60,.5))}
+.tc.rare .f::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,120,200,.35) 35%,rgba(120,220,255,.35) 45%,rgba(255,240,140,.35) 55%,transparent 70%);background-size:300% 100%;animation:sheen 2.4s linear infinite;mix-blend-mode:color-dodge}
+.tc.holo .f::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);background-size:300% 100%;animation:sheen 3s linear infinite}
+.tc.rare.up{filter:drop-shadow(0 0 18px rgba(239,191,83,.75))}
+.tc .lbl{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font-size:12px;font-weight:800;white-space:nowrap;color:var(--purd);opacity:0;transition:opacity .3s .5s}
+.tc.rare.up .lbl{opacity:1}
+.tc{pointer-events:none}
+.tap{position:absolute;inset:0 0 56px;z-index:60;border:0;background:none;cursor:pointer;border-radius:24px}
+.tap[hidden]{display:none}
+.opener.done .tap{display:none}
+.capt{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:14px;color:var(--mut);margin:0;min-height:20px;padding:0 10px}
+.capt b{color:var(--purd)}.capt.rr b{color:var(--pinkd)}
+.opener.open .hint{opacity:1}
+.opener.done .hint{opacity:0}
+.odds{position:absolute;left:0;right:0;top:4px;text-align:center;font-size:12.5px;color:var(--mut);margin:0}
+.opact{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.opener.done .opact{opacity:1;pointer-events:auto}
+.opact .btn{min-height:42px;font-size:14px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:36px 44px;gap:20px}.opener{height:470px;max-width:620px;width:100%;margin:0 auto;--cw:140px}}
+@media(max-width:520px){.opener{height:400px;--cw:104px}.pk{transform:scale(.82)}.pk:hover{transform:scale(.82)}}
+</style>
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div>
+      <span class="tag"><b>Novo</b> Reinado Delta chegou na loja</span>
+      <h1 id="h-hero">Pequenas felicidades em formato de <em>cartinha</em>.</h1>
+      <p class="lead">Produtos Pokémon TCG lacrados e originais Copag, cartas avulsas selecionadas e uma comunidade que ama abrir booster tanto quanto você. Direto de Recife pra sua coleção.</p>
+      <div class="cta">
+        <a class="btn" href="#produtos">Ver lançamentos <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="#avulsas">Buscar cartas avulsas</a>
+      </div>
+      <div class="meta">
+        <span><svg class="i"><use href="#i-seal"/></svg>Lacrados Copag</span>
+        <span><svg class="i"><use href="#i-pin"/></svg>Recife-PE</span>
+      </div>
+    </div>
+    <div class="opener" id="opener">
+      <div class="floor"></div>
+      <button class="pk" id="pk" type="button" aria-label="Abrir o booster Pokerol">
+        <span class="cap"><span class="crimp"></span><span class="gl"></span></span>
+        <span class="tear"></span>
+        <span class="body">
+          <span class="ttl">POKEROL</span>
+          <span class="tcg">TCG</span>
+          <span class="emb"><span class="mc b1"></span><span class="mc b2"><svg viewBox="0 0 100 100"><path d="M50 82C30 68 20 57 20 45c0-9 6.5-15 14.5-15 6.5 0 11 4 15.5 9.5C54.5 34 59 30 65.5 30 73.5 30 80 36 80 45c0 12-10 23-30 37z" fill="#E5718F" stroke="#fff" stroke-width="5"/><path d="M50 40l3.4 8.2 8.8.6-6.8 5.6 2.2 8.6-7.6-4.7-7.6 4.7 2.2-8.6-6.8-5.6 8.8-.6z" fill="#EFBF53"/></svg></span></span>
+          <span class="pill">BOOSTER</span>
+          <span class="ed">EDIÇÃO RECIFE</span>
+          <span class="gl"></span><span class="crimp"></span>
+        </span>
+      </button>
+      <div id="cards"></div>
+      <button class="tap" id="tap" type="button" hidden aria-label="Virar a próxima carta"></button>
+      <p class="capt" id="capt" aria-live="polite"></p>
+      <p class="hint" id="hint">Toque no booster pra abrir</p>
+      <p class="odds">Chance de hit em cada booster: cerca de 40%</p>
+      <div class="opact"><button class="btn pur" type="button" id="again">Abrir outro</button><a class="btn ghost" href="#produtos" data-cat="bl">Ver boosters de verdade</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Vantagens -->
+<style>
+.perks{background:var(--card);border-bottom:1px solid var(--line)}
+.perks ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.perks li{display:flex;gap:14px;align-items:center}
+.perks .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--lav);color:var(--purd)}
+:root[data-theme=dark] .perks .ic{color:#d6c2f0}
+.perks li:nth-child(2) .ic{background:var(--blush);color:var(--pinkd)}
+.perks b{display:block;font-size:15.5px}.perks span{font-size:14px;color:var(--mut)}
+@media(max-width:900px){.perks ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.perks ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="perks" aria-label="Vantagens">
+  <div class="wrap">
+    <ul>
+      <li><div class="ic"><svg class="i"><use href="#i-seal"/></svg></div><div><b>Lacrados originais</b><span>Produtos oficiais Copag em português</span></div></li>
+      <li><div class="ic"><svg class="i"><use href="#i-pix"/></svg></div><div><b>5% off no Pix</b><span>Desconto aplicado no pedido</span></div></li>
+      <li><div class="ic"><svg class="i"><use href="#i-box"/></svg></div><div><b>Embalagem segura</b><span>Caixa reforçada, cartas em top loader</span></div></li>
+      <li><div class="ic"><svg class="i"><use href="#i-users"/></svg></div><div><b>Comunidade</b><span>Sorteios, trocas e aberturas juntos</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Produtos -->
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0 -2px 18px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;cursor:pointer;color:var(--mut)}
+.tabs button:hover{border-color:var(--pur);color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--purd);border-color:var(--purd);color:#fff}
+.tabs button .c{opacity:.7;font-weight:600;margin-left:4px}
+.sel{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-size:15px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:18px}
+.pc{position:relative;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);display:flex;flex-direction:column;isolation:isolate;transition:transform .2s,box-shadow .2s}
+.pc::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a,0deg),#ff9ec3,#c6a7ff,#8fd8ff,#b6f5c8,#ffe08a,#ff9ec3);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s;z-index:2;pointer-events:none}
+.pc:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(60,30,80,.06),0 22px 40px -18px rgba(80,40,110,.38)}
+.pc:hover::before,.pc:focus-within::before{opacity:1;animation:holo 3s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes holo{to{--a:360deg}}
+.pc .ph{position:relative;aspect-ratio:1;background:#fff;border-radius:var(--r) var(--r) 0 0;overflow:hidden}
+.pc .ph img{width:100%;height:100%;object-fit:contain;padding:8%;transition:transform .35s}
+.pc:hover .ph img{transform:scale(1.04)}
+.pc .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,rgba(200,170,255,.25) 52%,transparent 65%);transform:translateX(-100%);transition:transform .7s;pointer-events:none}
+.pc:hover .ph::after{transform:translateX(100%)}
+.bdg{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;z-index:1}
+.bdg span{font-family:var(--hd);font-weight:600;font-size:13px;padding:4px 11px 3px;border-radius:999px;box-shadow:0 0 0 2.5px #fff,0 4px 10px -4px rgba(0,0,0,.25)}
+.bdg .novo{background:var(--pink);color:#fff;transform:rotate(-4deg)}
+.bdg .pre{background:var(--purd);color:#fff;transform:rotate(-2deg)}
+.bdg .top{background:var(--yel);color:#3b2a06;transform:rotate(3deg)}
+.pc .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pc .col{font-size:12.5px;font-weight:800;color:var(--pur)}
+.pc h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:15.5px;line-height:1.3;margin:0 0 6px}
+.pr{margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:10px}
+.pr .v{font-family:var(--hd);font-weight:600;font-size:22px;line-height:1}
+.pr .x{font-size:12.5px;color:var(--mut);margin-top:4px}.pr .x b{color:var(--pinkd)}
+:root[data-theme=dark] .pr .x b{color:var(--pink)}
+.add{width:46px;height:46px;border-radius:50%;border:0;background:var(--pink);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;transition:background .15s,transform .15s}
+.add:hover{background:var(--pinkd);transform:scale(1.06)}.add .al{display:none}.add.ok{background:var(--purd)}
+.note{font-size:13px;color:var(--mut);margin:18px 0 0}
+.empty{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--mut);background:var(--card);border-radius:var(--r);border:1.5px dashed var(--line)}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pc .bd{padding:12px}.pc h3{font-size:14px}.pr{flex-direction:column;align-items:stretch}.pr .v{font-size:19px}.pc .add{width:100%;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:14px}.pc .add .al{display:inline}.pc .add:hover{transform:none}.lr .add{width:44px;height:44px}.bdg span{font-size:11.5px;padding:3px 8px 2px}.bdg{top:8px;left:8px}}
+</style>
+<section class="sec" id="produtos" aria-labelledby="h-prod">
+  <div class="wrap">
+    <div class="sh">
+      <div><h2 id="h-prod">Lacrados na prateleira</h2><p>Boosters, boxes e coleções oficiais Copag, prontos pra abrir (ou guardar).</p></div>
+      <label class="sr" for="psort">Ordenar produtos</label>
+      <select class="sel" id="psort"><option value="rel">Em destaque</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option><option value="az">Nome A–Z</option></select>
+    </div>
+    <div class="tabs" id="ptabs" role="group" aria-label="Filtrar por categoria"></div>
+    <div class="grid" id="pgrid" aria-live="polite"></div>
+    <p class="note">Preços de referência (tabela Copag, dez/2026) e condições de exemplo — confirme valores e estoque com a loja.</p>
+  </div>
+</section>
+
+<!-- Cartas avulsas -->
+<style>
+.av{background:var(--lav)}
+.flt{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:10px;background:var(--card);padding:12px;border-radius:var(--r);box-shadow:var(--sh);margin-bottom:16px}
+.flt .f{display:flex;flex-direction:column;gap:3px}
+.flt label{font-size:12.5px;font-weight:800;color:var(--mut);padding-left:6px}
+.flt input,.flt select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;width:100%}
+.flt input:focus,.flt select:focus{border-color:var(--pur);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--pur) 18%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;font-size:14px;color:var(--mut);font-weight:600}
+.chips button{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:13.5px}
+.chips button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.lst{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.lh,.lr{display:grid;grid-template-columns:64px minmax(0,2.4fr) minmax(0,1.6fr) 70px 64px 74px minmax(0,1.1fr) 48px;gap:14px;align-items:center;padding:10px 16px}
+.lh{font-size:12.5px;font-weight:800;color:var(--mut);background:color-mix(in srgb,var(--lav) 60%,var(--card));padding-block:12px}
+.lr{border-top:1px solid var(--line);transition:background .15s}
+.lr:hover{background:color-mix(in srgb,var(--lav) 45%,var(--card))}
+.th{width:64px;aspect-ratio:63/88;border-radius:6px;overflow:hidden;border:0;padding:0;background:none;cursor:zoom-in;position:relative;box-shadow:0 4px 10px -4px rgba(40,10,60,.4)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th.ph{cursor:default;display:grid;place-items:center;background:linear-gradient(145deg,#6B4A9E,#916BC3 55%,#E5718F);color:#fff;font-family:var(--hd);font-weight:600;font-size:12px;text-align:center;line-height:1.1;padding:4px}
+.th.ph::before{content:"";position:absolute;inset:4px;border:1.5px solid rgba(255,255,255,.45);border-radius:4px}
+.lr .nm b{display:block;font-size:15.5px;line-height:1.25}
+.lr .nm span{font-size:13px;color:var(--mut)}
+.lr .cl{font-size:14px}
+.pill{display:inline-block;font-size:12.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--lav);color:var(--purd)}
+:root[data-theme=dark] .pill{color:#d6c2f0}
+.pill.NM{background:#DDF3E6;color:#1F6B41}.pill.SP{background:#FFF1CC;color:#7A5600}.pill.MP{background:#FCE1E8;color:#9C2F4E}
+.lg{font-weight:800;font-size:13px;letter-spacing:.02em}
+.lr .st{font-size:13px;color:var(--mut)}
+.lr .pv{font-family:var(--hd);font-weight:600;font-size:19px;line-height:1.1;text-align:right}
+.lr .pv small{display:block;font-family:"DM Sans",sans-serif;font-weight:600;font-size:12px;color:var(--mut)}
+.lh .r{text-align:right}
+.more{display:flex;justify-content:center;margin-top:16px}
+@media(max-width:980px){.flt{grid-template-columns:repeat(2,minmax(0,1fr))}.flt .f:first-child{grid-column:1/-1}}
+@media(max-width:820px){.lh{display:none}.lr{grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"t n n" "t m m" "t p a";row-gap:6px;padding:14px}
+.lr .th{grid-area:t;align-self:start}.lr .nm{grid-area:n}.lr .add{grid-area:a;align-self:end}.lr .pv{grid-area:p;align-self:end;text-align:left}
+.lr>.cl,.lr>.cd,.lr>.lg,.lr>.st{display:none}.lr .mm{display:flex!important;grid-area:m;flex-wrap:wrap;gap:6px;align-items:center}}
+.lr .mm{display:none}
+</style>
+<section class="sec av" id="avulsas" aria-labelledby="h-av">
+  <div class="wrap">
+    <div class="sh">
+      <div><h2 id="h-av">Cartas avulsas</h2><p>Encontre aquela carta que falta no fichário. Filtre por coleção, condição e idioma.</p></div>
+    </div>
+    <form class="flt" id="cflt" role="search" aria-label="Filtrar cartas avulsas">
+      <div class="f"><label for="cq">Nome da carta</label><input id="cq" type="search" placeholder="Ex.: Charizard, Umbreon, Iono…" autocomplete="off"></div>
+      <div class="f"><label for="cset">Coleção</label><select id="cset"><option value="">Todas</option></select></div>
+      <div class="f"><label for="ccond">Condição</label><select id="ccond"><option value="">Todas</option><option value="NM">NM — Near Mint</option><option value="SP">SP — Slightly Played</option><option value="MP">MP — Moderately Played</option></select></div>
+      <div class="f"><label for="clang">Idioma</label><select id="clang"><option value="">Todos</option><option value="PT">Português</option><option value="EN">Inglês</option><option value="JP">Japonês</option></select></div>
+      <div class="f"><label for="csort">Ordenar</label><select id="csort"><option value="rel">Relevância</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option><option value="az">Nome A–Z</option></select></div>
+    </form>
+    <div class="chips"><span id="ccount">—</span><button type="button" id="cimg" aria-pressed="false">Só com foto</button><button type="button" id="creset">Limpar filtros</button></div>
+    <div class="lst" role="table" aria-label="Cartas avulsas disponíveis">
+      <div class="lh" role="row"><span role="columnheader"><span class="sr">Foto</span></span><span role="columnheader">Carta</span><span role="columnheader">Coleção</span><span role="columnheader">Condição</span><span role="columnheader">Idioma</span><span role="columnheader">Estoque</span><span role="columnheader" class="r">Preço</span><span role="columnheader"><span class="sr">Adicionar</span></span></div>
+      <div id="clist"></div>
+    </div>
+    <div class="more"><button class="btn ghost" type="button" id="cmore" hidden>Ver mais cartas</button></div>
+    <p class="note">Preços e estoque de exemplo. Imagens das cartas: versões em inglês, ilustrativas.</p>
+  </div>
+</section>
+
+<!-- Comunidade -->
+<style>
+.com{background:#1A1020;color:#F5EEF8;position:relative;overflow:hidden}
+.com::before{content:"";position:absolute;inset:-40% -10% auto auto;width:640px;height:640px;background:radial-gradient(closest-side,rgba(229,113,143,.32),transparent);pointer-events:none}
+.com::after{content:"";position:absolute;inset:auto auto -45% -10%;width:600px;height:600px;background:radial-gradient(closest-side,rgba(145,107,195,.35),transparent);pointer-events:none}
+.com .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.com h2{color:#fff}.com .lead{color:#CDBFD8;font-size:17px;max-width:32em;margin:12px 0 24px}
+.com .btn.wa{background:#25D366;color:#0b2a17}.com .btn.wa:hover{background:#1fbe5a}
+.metas{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.metas li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 18px}
+.metas .n{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;text-align:center;font-family:var(--hd);font-weight:700;font-size:20px;line-height:1;background:var(--yel);color:#3b2a06;box-shadow:0 0 0 3px #1A1020,0 0 0 5px rgba(239,191,83,.5)}
+.metas .n small{display:block;font-size:9.5px;font-weight:600;margin-top:3px;letter-spacing:0}
+.metas li:nth-child(2) .n{background:var(--pink);color:#fff;box-shadow:0 0 0 3px #1A1020,0 0 0 5px rgba(229,113,143,.5)}
+.metas li:nth-child(3) .n{background:var(--pur);color:#fff;box-shadow:0 0 0 3px #1A1020,0 0 0 5px rgba(145,107,195,.5)}
+.metas li:nth-child(4) .n{background:#fff;color:#1A1020;box-shadow:0 0 0 3px #1A1020,0 0 0 5px rgba(255,255,255,.4)}
+.metas b{display:block;font-size:16px}.metas span{font-size:14px;color:#CDBFD8}
+.soc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.soc a{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:background .15s,border-color .15s}
+.soc a:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+.soc b{font-size:15px}.soc span{font-size:13px;color:#CDBFD8}
+.soc svg.i{color:var(--yel)}
+.com .bio{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;gap:14px;align-items:center;font-size:15px;color:#CDBFD8}
+.com .bio img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 3px var(--pink)}
+.com .bio i{font-style:normal;color:#fff}
+@media(max-width:900px){.com .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.soc{grid-template-columns:minmax(0,1fr)}.soc a{flex-direction:row;align-items:center;gap:12px}.soc a span{display:none}}
+</style>
+<section class="sec com" id="comunidade" aria-labelledby="h-com">
+  <div class="wrap">
+    <div>
+      <h2 id="h-com">Entra na comunidade, colecionador</h2>
+      <p class="lead">Aqui tem sorteio, rifas, trocas, vendas e anúncios. Divulga suas redes, mostra seus hits e faz amigos que entendem seus surtos de booster.</p>
+      <a class="btn wa" href="https://chat.whatsapp.com/JVXX0EC6Zky3NxJ5foJo2R" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg>Entrar no grupo do WhatsApp</a>
+      <div class="soc">
+        <a href="https://vt.tiktok.com/ZSb12eycR/?page=TikTokShop" target="_blank" rel="noopener"><svg class="i"><use href="#i-store"/></svg><b>TikTok Shop</b><span>Minha lojinha no Tktk</span></a>
+        <a href="https://tiktok.com/@pokerol_tcg" target="_blank" rel="noopener"><svg class="i"><use href="#i-tt"/></svg><b>TikTok</b><span>Aberturas e “pré-treino”</span></a>
+        <a href="https://instagram.com/pokerol_tcg" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg><b>Instagram</b><span>@pokerol_tcg</span></a>
+      </div>
+      <div class="bio"><img src="img/logo.jpg" alt="" width="56" height="56"><div><i>Entre hits, surtos e escolhas duvidosas.</i><br>Aparentemente, isso virou um hobby.</div></div>
+    </div>
+    <div>
+      <h3 style="font-size:22px;margin-bottom:6px;color:#fff">Metas de sorteio</h3>
+      <p style="margin:0 0 16px;color:#CDBFD8;font-size:15px">A cada meta de membros na comunidade, rola sorteio:</p>
+      <ol class="metas">
+        <li><div class="n">50<small>membros</small></div><div><b>1 Duplo com moeda 30 anos</b><span>Celebração de 30 anos</span></div></li>
+        <li><div class="n">100<small>membros</small></div><div><b>1 mini Booster Box Reinado Delta</b><span>Megaevolução ME06</span></div></li>
+        <li><div class="n">250<small>membros</small></div><div><b>1 ETB Reinado Delta ou box miniatura 30 anos PT</b><span>Você escolhe se ganhar</span></div></li>
+        <li><div class="n">500<small>membros</small></div><div><b>1 ETB de 30 anos em inglês</b><span>A meta dos sonhos</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Rodapé -->
+<style>
+.ftr{background:var(--card);border-top:1px solid var(--line);padding:48px 0 28px;font-size:15px}
+.ftr .g{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:28px}
+.ftr h4{font-family:var(--hd);font-weight:600;font-size:17px;margin:0 0 10px;color:var(--purd)}
+:root[data-theme=dark] .ftr h4{color:#d6c2f0}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ftr ul a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;color:var(--mut)}.ftr ul a:hover{color:var(--pinkd)}
+.ftr p{color:var(--mut);margin:12px 0 0;max-width:30em}
+.ftr .pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ftr .pay span{font-size:13px;font-weight:800;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mut)}
+.ftr .legal{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:900px){.ftr .g{grid-template-columns:repeat(2,minmax(0,1fr))}.ftr .g>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="g">
+      <div>
+        <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="Logo Pokerol TCG" width="52" height="52"><span class="wm"><span><span class="p">poke</span><span class="r">rol</span></span><small>TCG</small></span></a>
+        <p>Colecionando pequenas felicidades em formato de cartinha. Loja de Pokémon TCG em Recife-PE, com envio para todo o Brasil.</p>
+        <div class="pay"><span>Pix com 5% off</span><span>Recife-PE</span><span>@pokerol_tcg</span></div>
+      </div>
+      <div><h4>Loja</h4><ul><li><a href="#produtos" data-cat="bb">Booster Box</a></li><li><a href="#produtos" data-cat="etb">Elite Trainer Box</a></li><li><a href="#produtos" data-cat="bl">Boosters &amp; Blisters</a></li><li><a href="#produtos" data-cat="dk">Decks</a></li><li><a href="#avulsas">Cartas avulsas</a></li></ul></div>
+      <div><h4>Comunidade</h4><ul><li><a href="https://chat.whatsapp.com/JVXX0EC6Zky3NxJ5foJo2R" target="_blank" rel="noopener">Grupo no WhatsApp</a></li><li><a href="#comunidade">Metas de sorteio</a></li><li><a href="https://vt.tiktok.com/ZSb12eycR/?page=TikTokShop" target="_blank" rel="noopener">TikTok Shop</a></li></ul></div>
+      <div><h4>Redes</h4><ul><li><a href="https://instagram.com/pokerol_tcg" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://tiktok.com/@pokerol_tcg" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Pokerol TCG · Recife-PE</span><span>Loja independente. Pokémon e marcas relacionadas © Nintendo, Creatures, GAME FREAK, The Pokémon Company. Fotos de produtos: Copag.</span></div>
+  </div>
+</footer>
+
+<!-- Carrinho -->
+<style>
+.ov{position:fixed;inset:0;background:rgba(26,16,32,.45);backdrop-filter:blur(2px);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.drw{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:61;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 50px -20px rgba(40,10,60,.35);visibility:hidden}
+.drw.on{transform:none;visibility:visible}
+.drw .hd{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 16px 22px;border-bottom:1px solid var(--line)}
+.drw .hd h2{font-size:24px}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--lav);display:grid;place-items:center;cursor:pointer}
+.ib:hover{background:var(--line)}
+.drw .bd{flex:1;overflow-y:auto;padding:12px 18px}
+.ci{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci .im{width:64px;height:64px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.ci .im img{width:100%;height:100%;object-fit:contain;padding:4px}
+.ci .im.cd img{object-fit:cover;padding:0;width:46px;height:64px;border-radius:4px}
+.ci .im.ph{background:linear-gradient(145deg,#6B4A9E,#E5718F);color:#fff;font-family:var(--hd);font-size:11px;text-align:center}
+.ci b{display:block;font-size:14.5px;line-height:1.3}.ci .s{font-size:12.5px;color:var(--mut)}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;margin-top:6px;background:var(--card)}
+.qty button{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.qty button:hover{background:var(--lav)}.qty svg.i{width:16px;height:16px}
+.qty span{min-width:26px;text-align:center;font-weight:800}
+.ci .rt{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.ci .rt .v{font-weight:800}
+.rm{border:0;background:none;color:var(--mut);font-size:13px;text-decoration:underline;cursor:pointer;min-height:36px;padding:0 4px}
+.drw .ft{border-top:1px solid var(--line);padding:16px 20px 20px;background:var(--card)}
+.tot{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px;color:var(--mut)}
+.tot.pix{color:var(--ink);font-weight:800;font-size:17px;margin:8px 0 14px}
+.tot.pix span:last-child{font-family:var(--hd);font-weight:600;font-size:22px;color:var(--pinkd)}
+:root[data-theme=dark] .tot.pix span:last-child{color:var(--pink)}
+.drw .btn{width:100%}
+.ce{text-align:center;padding:48px 10px;color:var(--mut)}
+.ce .ic{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:var(--lav);display:grid;place-items:center;color:var(--pur)}
+.ce .ic svg.i{width:32px;height:32px}
+.ce b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.co{display:grid;gap:10px}
+.co h3{font-size:20px}.co p{margin:0;font-size:14.5px;color:var(--mut)}
+.co textarea{width:100%;min-height:200px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:12px;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical;color:var(--ink)}
+.co .row{display:grid;gap:8px}
+.co .btn.wa{background:#25D366;color:#0b2a17}
+.co .back{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:#1A1020;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:15px;z-index:80;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:transform .25s;max-width:calc(100% - 32px)}
+.toast:not(.on){visibility:hidden;transition:transform .25s,visibility 0s .25s}.toast.on{transform:translate(-50%,0)}.toast svg.i{color:var(--yel)}
+.zoom{position:fixed;inset:0;z-index:90;background:rgba(26,16,32,.75);display:none;place-items:center;padding:24px}
+.zoom.on{display:grid}
+.zoom img{max-height:86vh;width:auto;max-width:min(420px,100%);border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.zoom .ib{position:absolute;top:16px;right:16px;background:#fff;color:#1A1020}
+</style>
+<div class="ov" id="ov"></div>
+<aside class="drw" id="drw" role="dialog" aria-modal="true" aria-labelledby="h-cart" aria-hidden="true">
+  <div class="hd"><h2 id="h-cart">Seu carrinho</h2><button class="ib" type="button" id="cartClose" aria-label="Fechar carrinho"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="bd" id="cartBody"></div>
+  <div class="ft" id="cartFoot"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"><svg class="i"><use href="#i-check"/></svg><span id="toastT"></span></div>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Imagem da carta"><button class="ib" type="button" id="zoomX" aria-label="Fechar imagem"><svg class="i"><use href="#i-x"/></svg></button><img id="zoomImg" alt=""></div>
+
+<script>
+{
+const WHATS=''; // número com DDI+DDD, ex.: '5581999999999' — se preenchido, mostra "Enviar no WhatsApp"
+const COMUNIDADE='https://chat.whatsapp.com/JVXX0EC6Zky3NxJ5foJo2R';
+const PIX=0.05;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const ico=n=>'<svg class="i"><use href="#i-'+n+'"/></svg>';
+
+const CATS=[['all','Todos'],['bb','Booster Box'],['etb','Elite Trainer Box'],['bl','Boosters & Blisters'],['dk','Decks'],['col','Coleções/Latas'],['ac','Acessórios Copag'],['pre','Pré-venda']];
+const P=[
+ {id:'bb-me06',cat:'bb',n:'Box Display ME06 Reinado Delta',col:'Megaevolução — Reinado Delta',p:449.99,img:'box-display-me06-reinado-delta.jpg',b:['novo','top']},
+ {id:'etb-me06',cat:'etb',n:'Treinador Avançado (ETB) ME06 Reinado Delta',col:'Megaevolução — Reinado Delta',p:399.99,img:'etb-me06-reinado-delta.jpg',b:['novo']},
+ {id:'bl-1',cat:'bl',n:'Blister Unitário ME06 Reinado Delta',col:'Megaevolução — Reinado Delta',p:13.99,img:'blister-unitario-me06-reinado-delta.jpg',b:['top']},
+ {id:'combo-me06',cat:'bl',n:'Combo de Booster ME06 Reinado Delta',col:'Megaevolução — Reinado Delta',p:250.99,img:'combo-booster-me06-reinado-delta.jpg',b:['novo']},
+ {id:'bl-4',cat:'bl',n:'Blister Quádruplo ME06 Reinado Delta',col:'Megaevolução — Reinado Delta',p:55.99,img:'blister-quadruplo-me06-reinado-delta.jpg',b:[]},
+ {id:'bb-ev10',cat:'bb',n:'Box Display EV10 Rivais Predestinados',col:'Escarlate e Violeta — Rivais Predestinados',p:349.99,img:'box-display-ev10-rivais-predestinados.jpg',b:['top']},
+ {id:'etb-me04',cat:'etb',n:'Treinador Avançado (ETB) ME04 Caos Ascendente',col:'Megaevolução — Caos Ascendente',p:399.99,img:'etb-me04-caos-ascendente.jpg',b:['pre']},
+ {id:'mini-pika',cat:'col',n:'Minilata Pikachu — Celebração 30 anos',col:'Celebração de 30 anos',p:77.99,img:'minilata-pikachu-30-anos.jpg',b:['top']},
+ {id:'box-mewtwo',cat:'col',n:'Box Coleção com Miniatura Mewtwo — 30 anos',col:'Celebração de 30 anos',p:245.99,img:'box-miniatura-mewtwo-30-anos.jpg',b:['pre']},
+ {id:'box-ray',cat:'col',n:'Box Coleção de Torneios Mega Rayquaza ex',col:'Megaevolução',p:179.99,img:'box-torneios-mega-rayquaza-ex.jpg',b:[]},
+ {id:'dk-gren',cat:'dk',n:'Deck de Batalha de Liga Mega Greninja ex',col:'Megaevolução',p:139.99,img:'deck-batalha-liga-mega-greninja-ex.jpg',b:[]},
+ {id:'dk-umb',cat:'dk',n:'Baralho de Batalha Umbreon ex — 30 anos',col:'Celebração de 30 anos',p:115.99,img:'baralho-batalha-umbreon-ex-30-anos.jpg',b:['novo']},
+ {id:'ac-constr',cat:'ac',n:'Coleção Construtor de Baralho',col:'Acessório Pokémon TCG',p:85.99,img:'colecao-construtor-de-baralho.jpg',b:[]},
+ {id:'ac-fez',cat:'ac',n:'Ferramenta de Treinador Fezandipiti ex',col:'Trainer’s Toolkit 2025',p:250.99,img:'ferramenta-treinador-fezandipiti-ex.jpg',b:[]},
+ {id:'ac-139',cat:'ac',n:'Baralho 139 Vermelho Naipe Grande Copag',col:'Linha Tradicional Copag',p:25.99,img:'baralho-139-copag-vermelho.jpg',b:[]}
+];
+const BL={novo:'Novo',pre:'Pré-venda',top:'Mais vendido'};
+const pById=Object.fromEntries(P.map(x=>[x.id,x]));
+
+// Cartas avulsas: base + anúncios (condição/idioma)
+const C=[
+ {k:'umb',n:'Umbreon ex',no:'161/131',r:'SIR',set:'Evoluções Prismáticas',ab:'PRE',img:'carta-umbreon-ex-evolucoes-prismaticas.jpg',p:5490},
+ {k:'pika',n:'Pikachu ex',no:'238/191',r:'SIR',set:'Fagulhas Impetuosas',ab:'SSP',img:'carta-pikachu-ex-fagulhas-impetuosas.jpg',p:1890},
+ {k:'char',n:'Charizard ex',no:'223/197',r:'SIR',set:'Chamas Obsidianas',ab:'OBF',img:'carta-charizard-ex-chamas-obsidianas.jpg',p:520},
+ {k:'gren',n:'Greninja ex',no:'214/167',r:'SIR',set:'Mascarada Crepuscular',ab:'TWM',img:'carta-greninja-ex-mascarada-crepuscular.jpg',p:330},
+ {k:'mew',n:'Mew ex',no:'205/165',r:'Hyper Rare',set:'Escarlate e Violeta 151',ab:'MEW',img:'carta-mew-ex-151.jpg',p:115},
+ {k:'gard',n:'Gardevoir ex',no:'245/198',r:'SIR',set:'Escarlate e Violeta',ab:'SVI',img:'carta-gardevoir-ex-escarlate-violeta.jpg',p:95},
+ {k:'syl',n:'Sylveon ex',no:'156/131',r:'SIR',set:'Evoluções Prismáticas',ab:'PRE',p:1390},
+ {k:'iono',n:'Iono',no:'269/193',r:'SIR',set:'Evoluções em Paldea',ab:'PAL',p:420},
+ {k:'ray',n:'Rayquaza VMAX',no:'218/203',r:'Alt Art',set:'Céus em Evolução',ab:'EVS',p:3150},
+ {k:'gira',n:'Giratina V',no:'186/196',r:'Alt Art',set:'Origem Perdida',ab:'LOR',p:2290},
+ {k:'lugia',n:'Lugia V',no:'186/195',r:'Alt Art',set:'Tempestade Prateada',ab:'SIT',p:1240},
+ {k:'charm',n:'Charmander',no:'168/165',r:'Illustration Rare',set:'Escarlate e Violeta 151',ab:'MEW',p:120},
+ {k:'squi',n:'Squirtle',no:'170/165',r:'Illustration Rare',set:'Escarlate e Violeta 151',ab:'MEW',p:95},
+ {k:'bulba',n:'Bulbasaur',no:'166/165',r:'Illustration Rare',set:'Escarlate e Violeta 151',ab:'MEW',p:85}
+];
+const cByK=Object.fromEntries(C.map(x=>[x.k,x]));
+const CF={NM:1,SP:.84,MP:.68},LF={EN:1,PT:.9,JP:.78};
+const VAR=[['NM','EN',2],['NM','PT',1],['SP','EN',1],['NM','JP',1],['MP','PT',1]];
+const L=[];
+C.forEach((c,i)=>{VAR.filter((v,j)=>(i+j)%3!==1||j===0).forEach(([cd,lg,q],j)=>{
+  const p=Math.round(c.p*CF[cd]*LF[lg]*(c.p<200?1:1))-0.01*(c.p>=200?10:1);
+  L.push({id:c.k+'-'+cd+'-'+lg,k:c.k,cd,lg,q:Math.max(1,q+((i+j)%2)),p:Math.max(9.9,Math.round(p*100)/100),o:j*100+i})})});
+const lById=Object.fromEntries(L.map(x=>[x.id,x]));
+const LGN={PT:'Português',EN:'Inglês',JP:'Japonês'};
+
+// ---------- Carrinho ----------
+const KEY='pokerol_cart_v1';
+let cart={};
+try{cart=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){cart={}}
+for(const id in cart){if(!(pById[id.slice(2)]||lById[id.slice(2)])||!(cart[id]>0))delete cart[id]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}};
+function info(id){
+  const t=id[0],x=id.slice(2);
+  if(t==='p'){const p=pById[x];return{n:p.n,s:p.col,p:p.p,img:'img/'+p.img,cls:''}}
+  const l=lById[x],c=cByK[l.k];
+  return{n:c.n+' ('+c.no+')',s:c.set+' · '+l.cd+' · '+l.lg,p:l.p,img:c.img?'img/'+c.img:'',ab:c.ab,cls:'cd',max:l.q}
+}
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const sub=()=>Object.entries(cart).reduce((a,[id,q])=>a+info(id).p*q,0);
+let view='cart';
+function add(id,btn){
+  const max=info(id).max||99;
+  if((cart[id]||0)>=max){toast('Quantidade máxima em estoque');return}
+  cart[id]=(cart[id]||0)+1;save();renderCart();
+  const cb=$('#cartBtn');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');
+  const u=btn&&btn.querySelector('use');if(u){btn.classList.add('ok');u.setAttribute('href','#i-check');setTimeout(()=>{btn.classList.remove('ok');u.setAttribute('href','#i-plus')},1100)}
+  toast('Adicionado ao carrinho');
+}
+let tt;function toast(t){$('#toastT').textContent=t;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),1800)}
+function orderText(){
+  const lines=Object.entries(cart).map(([id,q])=>{const i=info(id);return '• '+q+'x '+i.n+' — '+i.s+' — '+brl(i.p*q)});
+  const s=sub();
+  return 'Olá, Pokerol TCG! Quero fazer este pedido:\n\n'+lines.join('\n')+'\n\nSubtotal: '+brl(s)+'\nNo Pix (5% off): '+brl(s*(1-PIX))+'\n\nNome:\nCidade/CEP:\nForma de pagamento (Pix/cartão):';
+}
+function renderCart(){
+  $('#cartCount').textContent=count();
+  $('#cartBtn').setAttribute('aria-label','Abrir carrinho, '+count()+' itens');
+  const ids=Object.keys(cart);
+  const body=$('#cartBody'),foot=$('#cartFoot');
+  if(!ids.length){view='cart';body.innerHTML='<div class="ce"><div class="ic">'+ico('bag')+'</div><b>Seu carrinho está vazio</b>Que tal começar por um booster de Reinado Delta?</div>';foot.innerHTML='<a class="btn" href="#produtos" data-close>Ver produtos</a>';return}
+  const s=sub();
+  if(view==='co'){
+    const wa=WHATS?'<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+esc(WHATS.replace(/\D/g,''))+'?text='+encodeURIComponent(orderText())+'">'+ico('chat')+'Enviar no WhatsApp</a>':'';
+    body.innerHTML='<div class="co"><h3>Finalizar pedido</h3><p>Copie o pedido abaixo e envie pra Pokerol TCG pelo grupo da comunidade ou pelo Instagram. A loja confirma estoque, frete e a chave Pix.</p><label class="sr" for="otxt">Texto do pedido</label><textarea id="otxt" readonly>'+esc(orderText())+'</textarea></div>';
+    foot.innerHTML='<div class="co row">'+wa+'<button class="btn" type="button" id="copyBtn">'+ico('copy')+'<span>Copiar pedido</span></button><a class="btn pur" href="'+COMUNIDADE+'" target="_blank" rel="noopener">'+ico('users')+'Abrir comunidade no WhatsApp</a><a class="btn ghost" href="https://instagram.com/pokerol_tcg" target="_blank" rel="noopener">'+ico('ig')+'Chamar no Instagram</a><button class="back" type="button" id="backBtn">Voltar ao carrinho</button></div>';
+    return;
+  }
+  body.innerHTML=ids.map(id=>{const i=info(id),q=cart[id];
+    const im=i.img?'<img src="'+esc(i.img)+'" alt="">':esc(i.ab);
+    return '<div class="ci"><div class="im '+(i.img?i.cls:'ph')+'">'+im+'</div><div><b>'+esc(i.n)+'</b><span class="s">'+esc(i.s)+'</span><div><div class="qty"><button type="button" data-dec="'+esc(id)+'" aria-label="Diminuir quantidade">'+ico('minus')+'</button><span aria-live="polite">'+q+'</span><button type="button" data-inc="'+esc(id)+'" aria-label="Aumentar quantidade">'+ico('plus')+'</button></div></div></div><div class="rt"><span class="v">'+brl(i.p*q)+'</span><button class="rm" type="button" data-rm="'+esc(id)+'">Remover</button></div></div>'}).join('');
+  foot.innerHTML='<div class="tot"><span>Subtotal ('+count()+' '+(count()>1?'itens':'item')+')</span><span>'+brl(s)+'</span></div><div class="tot"><span>Frete</span><span>a combinar</span></div><div class="tot pix"><span>No Pix (5% off)</span><span>'+brl(s*(1-PIX))+'</span></div><button class="btn" type="button" id="goCo">Finalizar pedido '+ico('arrow')+'</button>';
+}
+let lastFocus;
+function openCart(){lastFocus=document.activeElement;renderCart();$('#drw').classList.add('on');$('#ov').classList.add('on');$('#drw').setAttribute('aria-hidden','false');setTimeout(()=>$('#cartClose').focus(),50)}
+function closeCart(){$('#drw').classList.remove('on');$('#ov').classList.remove('on');$('#drw').setAttribute('aria-hidden','true');view='cart';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('#cartBtn').addEventListener('click',openCart);
+$('#cartClose').addEventListener('click',closeCart);
+$('#ov').addEventListener('click',closeCart);
+$('#drw').addEventListener('click',async e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.inc){const id=t.dataset.inc;if(cart[id]<(info(id).max||99))cart[id]++;else toast('Quantidade máxima em estoque');save();renderCart();$('[data-inc="'+CSS.escape(id)+'"]')?.focus()}
+  else if(t.dataset.dec){const id=t.dataset.dec;cart[id]--;if(cart[id]<=0){delete cart[id];save();renderCart();$('#cartClose').focus()}else{save();renderCart();$('[data-dec="'+CSS.escape(id)+'"]')?.focus()}}
+  else if(t.dataset.rm){delete cart[t.dataset.rm];save();renderCart();$('#cartClose').focus()}
+  else if(t.id==='goCo'){view='co';renderCart();$('#otxt').focus()}
+  else if(t.id==='backBtn'){view='cart';renderCart();$('#goCo')?.focus()}
+  else if(t.id==='copyBtn'){
+    const ta=$('#otxt');let ok=false;
+    try{await navigator.clipboard.writeText(ta.value);ok=true}catch(err){
+      try{ta.focus();ta.select();ok=document.execCommand('copy')}catch(e2){ok=false}}
+    t.querySelector('span').textContent=ok?'Pedido copiado!':'Selecione o texto e copie';
+    if(!ok){ta.focus();ta.select()}
+    toast(ok?'Pedido copiado — cole na conversa':'Texto selecionado: copie com Ctrl+C');
+  }
+  else if(t.hasAttribute('data-close'))closeCart();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if($('#zoom').classList.contains('on'))closeZoom();else if($('#drw').classList.contains('on'))closeCart()}
+  if(e.key==='Tab'&&$('#drw').classList.contains('on')){
+    const f=[...$('#drw').querySelectorAll('button,a[href],textarea')].filter(x=>x.offsetParent!==null);
+    if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
+});
+
+// ---------- Produtos ----------
+let pcat='all',pq='';
+function renderTabs(){
+  $('#ptabs').innerHTML=CATS.map(([k,l])=>{const n=k==='all'?P.length:P.filter(p=>k==='pre'?p.b.includes('pre'):p.cat===k).length;
+    return '<button type="button" data-k="'+k+'" aria-pressed="'+(k===pcat)+'">'+esc(l)+'<span class="c">'+n+'</span></button>'}).join('');
+}
+function renderProducts(){
+  let r=P.filter(p=>pcat==='all'||(pcat==='pre'?p.b.includes('pre'):p.cat===pcat));
+  if(pq){const q=norm(pq);r=r.filter(p=>norm(p.n+' '+p.col).includes(q))}
+  const s=$('#psort').value;
+  if(s==='asc')r=[...r].sort((a,b)=>a.p-b.p);if(s==='desc')r=[...r].sort((a,b)=>b.p-a.p);if(s==='az')r=[...r].sort((a,b)=>a.n.localeCompare(b.n,'pt'));
+  $('#pgrid').innerHTML=r.length?r.map(p=>'<article class="pc"><div class="ph"><div class="bdg">'+p.b.map(b=>'<span class="'+b+'">'+BL[b]+'</span>').join('')+'</div><img src="img/'+esc(p.img)+'" alt="'+esc(p.n)+'" loading="lazy"></div><div class="bd"><span class="col">'+esc(p.col)+'</span><h3>'+esc(p.n)+'</h3><div class="pr"><div><div class="v">'+brl(p.p)+'</div><div class="x"><b>'+brl(p.p*(1-PIX))+'</b> no Pix</div></div><button class="add" type="button" data-add="p:'+esc(p.id)+'" aria-label="Adicionar '+esc(p.n)+' ao carrinho">'+ico('plus')+'<span class="al">Adicionar</span></button></div></div></article>').join('')
+  :'<div class="empty">Nenhum produto encontrado'+(pq?' para “'+esc(pq)+'”':'')+'. <button class="btn ghost" type="button" id="pclr" style="margin-top:12px">Limpar busca</button></div>';
+}
+function setCat(k){pcat=k;renderTabs();renderProducts()}
+$('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCat(b.dataset.k)});
+$('#psort').addEventListener('change',renderProducts);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-cat]');if(a){pq='';setCat(a.dataset.cat)}
+  const ad=e.target.closest('[data-add]');if(ad)add(ad.dataset.add,ad);
+  if(e.target.id==='pclr'){pq='';$('#q').value='';renderProducts()}
+});
+
+// ---------- Avulsas ----------
+const sets=[...new Set(C.map(c=>c.set))].sort((a,b)=>a.localeCompare(b,'pt'));
+$('#cset').innerHTML+=sets.map(s=>'<option>'+esc(s)+'</option>').join('');
+let climit=12,conlyImg=false;
+function renderCards(){
+  const q=norm($('#cq').value.trim()),st=$('#cset').value,cd=$('#ccond').value,lg=$('#clang').value,s=$('#csort').value;
+  let r=L.filter(l=>{const c=cByK[l.k];return(!q||norm(c.n+' '+c.no+' '+c.set+' '+c.ab).includes(q))&&(!st||c.set===st)&&(!cd||l.cd===cd)&&(!lg||l.lg===lg)&&(!conlyImg||c.img)});
+  if(s==='rel')r.sort((a,b)=>a.o-b.o);else if(s==='asc')r.sort((a,b)=>a.p-b.p);else if(s==='desc')r.sort((a,b)=>b.p-a.p);else if(s==='az')r.sort((a,b)=>cByK[a.k].n.localeCompare(cByK[b.k].n,'pt')||a.p-b.p);
+  $('#ccount').textContent=r.length+(r.length===1?' anúncio encontrado':' anúncios encontrados');
+  const show=r.slice(0,climit);
+  $('#clist').innerHTML=show.length?show.map(l=>{const c=cByK[l.k];
+    const th=c.img?'<button class="th" type="button" data-zoom="'+esc(c.img)+'" data-alt="'+esc(c.n+' '+c.no)+'" aria-label="Ampliar '+esc(c.n)+'"><img src="img/'+esc(c.img)+'" alt="" loading="lazy"></button>':'<div class="th ph" aria-hidden="true">'+esc(c.ab)+'</div>';
+    return '<div class="lr" role="row">'+th+'<div class="nm" role="cell"><b>'+esc(c.n)+'</b><span>'+esc(c.no)+' · '+esc(c.r)+'</span></div><div class="cl" role="cell">'+esc(c.set)+'</div><div class="cd" role="cell"><span class="pill '+l.cd+'" title="'+({NM:'Near Mint',SP:'Slightly Played',MP:'Moderately Played'})[l.cd]+'">'+l.cd+'</span></div><div class="lg" role="cell" title="'+LGN[l.lg]+'">'+l.lg+'</div><div class="st" role="cell">'+l.q+' un.</div><div class="mm"><span class="pill '+l.cd+'">'+l.cd+'</span><span class="lg">'+l.lg+'</span><span class="st" style="display:inline;font-size:12.5px;color:var(--mut)">'+esc(c.ab)+' · '+l.q+' un.</span></div><div class="pv" role="cell">'+brl(l.p)+'<small>'+brl(l.p*(1-PIX))+' no Pix</small></div><button class="add" type="button" data-add="c:'+esc(l.id)+'" aria-label="Adicionar '+esc(c.n)+' '+l.cd+' '+l.lg+' ao carrinho">'+ico('plus')+'</button></div>'}).join('')
+  :'<div class="empty" style="border:0;border-radius:0">Nenhuma carta com esses filtros. Pergunte na comunidade — a gente procura pra você.</div>';
+  $('#cmore').hidden=r.length<=climit;
+}
+['#cq','#cset','#ccond','#clang','#csort'].forEach(s=>$(s).addEventListener('input',()=>{climit=12;renderCards()}));
+$('#cflt').addEventListener('submit',e=>e.preventDefault());
+$('#cmore').addEventListener('click',()=>{climit+=12;renderCards()});
+$('#cimg').addEventListener('click',e=>{conlyImg=!conlyImg;e.currentTarget.setAttribute('aria-pressed',conlyImg);renderCards()});
+$('#creset').addEventListener('click',()=>{$('#cflt').reset();conlyImg=false;$('#cimg').setAttribute('aria-pressed','false');climit=12;renderCards()});
+// zoom
+let zf;
+function closeZoom(){$('#zoom').classList.remove('on');if(zf)zf.focus()}
+$('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;zf=b;$('#zoomImg').src='img/'+b.dataset.zoom;$('#zoomImg').alt=b.dataset.alt;$('#zoom').classList.add('on');$('#zoomX').focus()});
+$('#zoom').addEventListener('click',e=>{if(e.target.id!=='zoomImg')closeZoom()});
+
+// ---------- Busca global ----------
+$('#gsearch').addEventListener('submit',e=>{
+  e.preventDefault();const v=$('#q').value.trim();
+  if($('#qwhere').value==='c'){$('#cq').value=v;climit=12;renderCards();$('#avulsas').scrollIntoView();}
+  else{
+    pq=v;pcat='all';renderTabs();renderProducts();
+    const hasP=P.some(p=>norm(p.n+' '+p.col).includes(norm(v)));
+    if(v&&!hasP&&L.some(l=>norm(cByK[l.k].n).includes(norm(v)))){pq='';renderProducts();$('#cq').value=v;renderCards();$('#avulsas').scrollIntoView();toast('Mostrando cartas avulsas para “'+v+'”');return}
+    $('#produtos').scrollIntoView();
+  }
+});
+$('#q').addEventListener('input',e=>{if(!e.target.value&&pq){pq='';renderProducts()}});
+
+renderTabs();renderProducts();renderCards();renderCart();
+}
+
+{
+const RARE=[['carta-charizard-ex-chamas-obsidianas.jpg','Charizard ex'],['carta-pikachu-ex-fagulhas-impetuosas.jpg','Pikachu ex'],['carta-umbreon-ex-evolucoes-prismaticas.jpg','Umbreon ex'],['carta-mew-ex-151.jpg','Mew ex'],['carta-gardevoir-ex-escarlate-violeta.jpg','Gardevoir ex'],['carta-greninja-ex-mascarada-crepuscular.jpg','Greninja ex']];
+const ODDS=[['Rara',60],['Dupla Rara',18],['Ilustração Rara',11],['Ultra Rara',6],['Ilustração Especial Rara',3.5],['Hiper Rara',1.5]];
+const HIT=t=>!['Comum','Incomum','Rara'].includes(t);
+const COMMON=[{"f": "c-bulbasaur.jpg", "n": "Bulbasaur", "r": "Comum"},{"f": "c-charmander.jpg", "n": "Charmander", "r": "Comum"},{"f": "c-squirtle.jpg", "n": "Squirtle", "r": "Comum"},{"f": "c-pikachu.jpg", "n": "Pikachu", "r": "Comum"},{"f": "c-meowth.jpg", "n": "Meowth", "r": "Comum"},{"f": "c-eevee.jpg", "n": "Eevee", "r": "Comum"},{"f": "c-jigglypuff.jpg", "n": "Jigglypuff", "r": "Comum"},{"f": "c-charmeleon.jpg", "n": "Charmeleon", "r": "Incomum"},{"f": "c-wartortle.jpg", "n": "Wartortle", "r": "Incomum"},{"f": "c-nest-ball.jpg", "n": "Nest Ball", "r": "Incomum"},{"f": "c-ultra-ball.jpg", "n": "Ultra Ball", "r": "Incomum"},{"f": "c-fire-energy.jpg", "n": "Basic Fire Energy", "r": "Comum"}];
+let ALL=[{"f": "c-bulbasaur.jpg", "n": "Bulbasaur", "r": "Comum"}, {"f": "c-charmander.jpg", "n": "Charmander", "r": "Comum"}, {"f": "c-squirtle.jpg", "n": "Squirtle", "r": "Comum"}, {"f": "c-pikachu.jpg", "n": "Pikachu", "r": "Comum"}, {"f": "c-meowth.jpg", "n": "Meowth", "r": "Comum"}, {"f": "c-eevee.jpg", "n": "Eevee", "r": "Comum"}, {"f": "c-jigglypuff.jpg", "n": "Jigglypuff", "r": "Comum"}, {"f": "c-charmeleon.jpg", "n": "Charmeleon", "r": "Incomum"}, {"f": "c-wartortle.jpg", "n": "Wartortle", "r": "Incomum"}, {"f": "c-nest-ball.jpg", "n": "Nest Ball", "r": "Incomum"}, {"f": "c-ultra-ball.jpg", "n": "Ultra Ball", "r": "Incomum"}, {"f": "c-fire-energy.jpg", "n": "Basic Fire Energy", "r": "Comum"}, {"f": "c-sprigatito.jpg", "n": "Sprigatito", "r": "Comum"}, {"f": "c-quaxly.jpg", "n": "Quaxly", "r": "Comum"}, {"f": "c-magnemite.jpg", "n": "Magnemite", "r": "Comum"}, {"f": "c-larvitar.jpg", "n": "Larvitar", "r": "Comum"}, {"f": "c-houndour.jpg", "n": "Houndour", "r": "Comum"}, {"f": "c-honedge.jpg", "n": "Honedge", "r": "Comum"}, {"f": "c-dreepy.jpg", "n": "Dreepy", "r": "Comum"}, {"f": "c-rare-candy.jpg", "n": "Rare Candy", "r": "Comum"}, {"f": "c-basic-water-energy.jpg", "n": "Basic Water Energy", "r": "Comum"}, {"f": "c-iono.jpg", "n": "Iono", "r": "Incomum"}, {"f": "c-scream-tail.jpg", "n": "Scream Tail", "r": "Incomum"}, {"f": "c-rillaboom.jpg", "n": "Rillaboom", "r": "Incomum"}, {"f": "c-quaquaval.jpg", "n": "Quaquaval", "r": "Incomum"}, {"f": "c-dubwool.jpg", "n": "Dubwool", "r": "Incomum"}, {"f": "r-darkrai.jpg", "n": "Darkrai", "r": "Rara"}, {"f": "r-zacian.jpg", "n": "Zacian", "r": "Rara"}, {"f": "r-zapdos.jpg", "n": "Zapdos", "r": "Rara"}, {"f": "r-eternatus.jpg", "n": "Eternatus", "r": "Rara"}, {"f": "r-zeraora.jpg", "n": "Zeraora", "r": "Rara"}, {"f": "r-teal-mask-ogerpon.jpg", "n": "Teal Mask Ogerpon", "r": "Rara"}, {"f": "r-gouging-fire.jpg", "n": "Gouging Fire", "r": "Rara"}, {"f": "r-palkia.jpg", "n": "Palkia", "r": "Rara"}, {"f": "dr-meowscarada-ex.jpg", "n": "Meowscarada ex", "r": "Dupla Rara"}, {"f": "dr-gengar-ex.jpg", "n": "Gengar ex", "r": "Dupla Rara"}, {"f": "dr-garchomp-ex.jpg", "n": "Garchomp ex", "r": "Dupla Rara"}, {"f": "dr-dragapult-ex.jpg", "n": "Dragapult ex", "r": "Dupla Rara"}, {"f": "dr-lucario-ex.jpg", "n": "Lucario ex", "r": "Dupla Rara"}, {"f": "ir-magikarp.jpg", "n": "Magikarp", "r": "Ilustração Rara"}, {"f": "ir-feebas.jpg", "n": "Feebas", "r": "Ilustração Rara"}, {"f": "ir-bulbasaur.jpg", "n": "Bulbasaur", "r": "Ilustração Rara"}, {"f": "ir-larvitar.jpg", "n": "Larvitar", "r": "Ilustração Rara"}, {"f": "ir-larvesta.jpg", "n": "Larvesta", "r": "Ilustração Rara"}, {"f": "ur-gengar-ex.jpg", "n": "Gengar ex", "r": "Ultra Rara"}, {"f": "ur-raging-bolt-ex.jpg", "n": "Raging Bolt ex", "r": "Ultra Rara"}, {"f": "ur-iono.jpg", "n": "Iono", "r": "Ultra Rara"}, {"f": "sir-terapagos-ex.jpg", "n": "Terapagos ex", "r": "Ilustração Especial Rara"}, {"f": "sir-hydreigon-ex.jpg", "n": "Hydreigon ex", "r": "Ilustração Especial Rara"}, {"f": "hr-roaring-moon-ex.jpg", "n": "Roaring Moon ex", "r": "Hiper Rara"}, {"f": "carta-charizard-ex-chamas-obsidianas.jpg", "n": "Charizard ex", "r": "Ilustração Especial Rara"}, {"f": "carta-pikachu-ex-fagulhas-impetuosas.jpg", "n": "Pikachu ex", "r": "Ilustração Especial Rara"}, {"f": "carta-umbreon-ex-evolucoes-prismaticas.jpg", "n": "Umbreon ex", "r": "Ilustração Especial Rara"}, {"f": "carta-mew-ex-151.jpg", "n": "Mew ex", "r": "Hiper Rara"}, {"f": "carta-gardevoir-ex-escarlate-violeta.jpg", "n": "Gardevoir ex", "r": "Ilustração Especial Rara"}, {"f": "carta-greninja-ex-mascarada-crepuscular.jpg", "n": "Greninja ex", "r": "Ilustração Especial Rara"}];
+const BACK='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#F4ECF7" opacity=".14"/><circle cx="50" cy="50" r="44" fill="none" stroke="#EFBF53" stroke-width="2.5"/><circle cx="50" cy="50" r="36" fill="none" stroke="#F4ECF7" stroke-width="1" stroke-dasharray="2 4"/><path d="M50 72C34 61 27 52 27 43c0-7 5-12 11.5-12 5 0 8.5 3 11.5 7 3-4 6.5-7 11.5-7C68 31 73 36 73 43c0 9-7 18-23 29z" fill="#E5718F" stroke="#fff" stroke-width="2.5"/><path d="M50 37l2.6 6.4 6.9.4-5.3 4.4 1.7 6.7-5.9-3.7-5.9 3.7 1.7-6.7-5.3-4.4 6.9-.4z" fill="#EFBF53"/><circle cx="24" cy="24" r="2" fill="#EFBF53"/><circle cx="78" cy="76" r="2" fill="#EFBF53"/><circle cx="80" cy="26" r="1.4" fill="#fff"/></svg>';
+const op=document.getElementById('opener'),pk=document.getElementById('pk'),box=document.getElementById('cards'),tap=document.getElementById('tap'),cap=document.getElementById('capt'),hint=document.getElementById('hint');
+let cards=[],pick=[],k=0;
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cwv=()=>parseFloat(getComputedStyle(op).getPropertyValue('--cw'));
+function layout(){
+  const W=op.clientWidth,cw=cwv(),n=cards.length;
+  cards.forEach((c,i)=>{
+    let t,z;
+    if(op.classList.contains('done')){const g=10,s=Math.min(.9,(W-40-g*(n-1))/(n*cw)),w=cw*s,x=(i-(n-1)/2)*(w+g);t=`translate(${x}px,-10px) scale(${s})`;z=10+i}
+    else if(i<k-1){const j=k-2-i;t=`translate(${cw*.95+j*6}px,${10-j*4}px) rotate(${10+j*3}deg) scale(.78)`;z=5+i}
+    else if(i===k-1){t='translate(0,-6px) scale(1.06)';z=50}
+    else{const j=i-k;t=`translate(${-j*3}px,${j*3}px) rotate(${-j*1.5}deg)`;z=40-j}
+    c.style.transform=t;c.style.zIndex=z});
+}
+function next(){
+  if(op.classList.contains('done'))return;
+  if(k<cards.length){const c=cards[k];c.classList.add('up');const p=pick[k];cap.innerHTML=`<b>${p[2]}</b> · ${p[1]}`;cap.className='capt'+(HIT(p[2])?' rr':'');if(HIT(p[2]))cap.innerHTML=`<b>HIT! ${p[2]}</b> · ${p[1]}`;k++;layout()}
+  else{op.classList.add('done');const h=pick.filter(p=>HIT(p[2]));cap.innerHTML=h.length?`<b>Veio hit:</b> ${h.map(p=>p[1]+' ('+p[2]+')').join(', ')}`:'Nenhum hit dessa vez. Bora abrir outro?';cap.className='capt'+(h.length?' rr':'');layout()}
+  hint.textContent=k<cards.length?`Toque pra virar (${k}/${cards.length})`:'Toque pra ver todas';
+}
+function deal(){
+  box.innerHTML='';k=0;
+  const by=t=>ALL.filter(c=>c.r===t),one=t=>{const l=by(t);return l[Math.floor(Math.random()*l.length)]};
+  const cm=sh(by('Comum')).slice(0,3),un=one('Incomum');
+  let x=Math.random()*100,tier='Rara';for(const[t,p]of ODDS){if(x<p){tier=t;break}x-=p}
+  const ti=ODDS.findIndex(o=>o[0]===tier);let rc=null;for(let i=ti;i>=0&&!rc;i--)rc=one(ODDS[i][0]);
+  pick=[...cm,un,rc].filter(Boolean).map(c=>[c.f,c.n,c.r]);
+  cards=pick.map((p,i)=>{const d=document.createElement('div');d.className='tc'+(HIT(p[2])?' rare':p[2]==='Rara'?' holo':'');
+    d.innerHTML=`<span class="in"><span class="b">${BACK}</span><span class="f" style="background-image:url(img/${p[0]})"></span></span>`;box.appendChild(d);return d});
+  layout();requestAnimationFrame(()=>cards.forEach(c=>c.style.opacity=1));
+  tap.hidden=false;hint.textContent='Toque pra virar (0/5)';cap.textContent='';
+}
+pk.addEventListener('click',()=>{op.classList.add('open');setTimeout(deal,650)});
+tap.addEventListener('click',next);
+document.getElementById('again').addEventListener('click',()=>{op.classList.remove('open','done');tap.hidden=true;cap.textContent='';hint.textContent='Toque no booster pra abrir';cards.forEach(c=>c.style.opacity=0);setTimeout(()=>{box.innerHTML='';cards=[]},400)});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>cards.length&&layout(),120)});
+}
+
+</script>
+
+<style>
+/* Ajuste: visual mais "loja de verdade" — cantos retos, contorno firme, sombra dura, sem pílulas */
+:root{--r:3px;--sh:none;--edge:var(--ink)}
+.btn,.srch,.srch select,.cartb,.nav a,.tag,.tag b,.tabs button,.sel,.pc,.pc .ph,.bdg span,.empty,.flt,.flt input,.flt select,.chips button,.lst,.pill,.metas li,.metas .n,.soc a,.ftr .pay span,.ci .im,.qty,.qty button,.co textarea,.toast,.zoom img,.perks .ic,.wm small,.add,.ib,.cartb .n,.ce .ic{border-radius:3px!important}
+.btn{border:2px solid var(--edge);box-shadow:3px 3px 0 var(--edge)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--edge)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
+.btn.ghost{background:var(--card);box-shadow:3px 3px 0 var(--edge)!important;border:2px solid var(--edge)}
+.btn.ghost:hover{background:var(--yel);color:#1A1020}
+.srch,.cartb{border:2px solid var(--edge)}
+.srch:focus-within{box-shadow:3px 3px 0 var(--pur)}
+.nav a{border-radius:0!important}
+.nav a:hover{background:none;color:var(--ink);box-shadow:inset 0 -3px 0 var(--pink)}
+.nav a.pre{background:none;box-shadow:inset 0 -3px 0 var(--pinkd)}
+.hero{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 32px,var(--lav)!important;border-bottom:2px solid var(--edge)}
+.tag{box-shadow:3px 3px 0 var(--edge);border:2px solid var(--edge)}
+.perks{border-bottom:2px solid var(--edge)}
+.perks ul{gap:0}
+.perks li{padding:4px 18px;border-left:2px solid var(--line)}.perks li:first-child{border-left:0;padding-left:0}
+.perks .ic{width:auto;height:auto;background:none!important;color:var(--pinkd)!important}
+.pc{border:2px solid var(--edge);box-shadow:none;transition:transform .15s,box-shadow .15s}
+.pc::before{display:none!important}
+.pc:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--edge)}
+.pc .ph{border-bottom:2px solid var(--edge)}
+.bdg span{box-shadow:2px 2px 0 var(--edge)!important;border:2px solid var(--edge);transform:rotate(-2deg)}
+.add{border:2px solid var(--edge);box-shadow:2px 2px 0 var(--edge)}
+.tabs button{border:2px solid var(--edge)}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sel,.flt input,.flt select,.chips button{border:2px solid var(--edge)}
+.flt,.lst{border:2px solid var(--edge);box-shadow:4px 4px 0 var(--edge)}
+.metas li,.soc a{border:2px solid rgba(255,255,255,.5)}
+.qty{border:2px solid var(--edge)}
+.toast{border:2px solid var(--yel)}
+</style>
+<style>
+h1,h2,h3,.pk .ttl,.pk .tcg,.pk .pill{font-weight:400!important;letter-spacing:-.005em}
+.hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.08}
+.sec h2{font-size:clamp(26px,3.4vw,36px)}
+.pc h3{font-family:"DM Sans",sans-serif!important;font-weight:700!important;letter-spacing:0}
+.wm{font-family:"Dela Gothic One",var(--hd)!important;font-weight:400!important;font-size:27px;letter-spacing:-.01em;gap:8px;align-items:center;padding:4px 2px}
+.wm small{font-family:"Dela Gothic One",var(--hd);font-weight:400!important;font-size:13px;letter-spacing:.12em;background:var(--yel);color:#1A1020;padding:4px 7px 3px 9px;border:2px solid #1A1020;box-shadow:2px 2px 0 #1A1020;transform:rotate(-4deg)!important;border-radius:3px!important}
+
+.wm>*{flex:none}
+@media(max-width:420px){.wm{font-size:21px!important;gap:6px!important}.wm small{font-size:11px;padding:3px 5px 2px 7px}.brand{gap:8px!important}}
+.pk .ttl{font-size:38px}
+.pr .v,.lr .pv,.bdg span,.metas .n,.ftr h4,.tot.pix span:last-child,.ci .im.ph{font-weight:400!important}
+</style>
+</body>
+</html>
