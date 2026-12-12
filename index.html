@@ -732,7 +732,10 @@ let ALL=[{"f": "c-bulbasaur.jpg", "n": "Bulbasaur", "r": "Comum"}, {"f": "c-char
 const BACK='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#F4ECF7" opacity=".14"/><circle cx="50" cy="50" r="44" fill="none" stroke="#EFBF53" stroke-width="2.5"/><circle cx="50" cy="50" r="36" fill="none" stroke="#F4ECF7" stroke-width="1" stroke-dasharray="2 4"/><path d="M50 72C34 61 27 52 27 43c0-7 5-12 11.5-12 5 0 8.5 3 11.5 7 3-4 6.5-7 11.5-7C68 31 73 36 73 43c0 9-7 18-23 29z" fill="#E5718F" stroke="#fff" stroke-width="2.5"/><path d="M50 37l2.6 6.4 6.9.4-5.3 4.4 1.7 6.7-5.9-3.7-5.9 3.7 1.7-6.7-5.3-4.4 6.9-.4z" fill="#EFBF53"/><circle cx="24" cy="24" r="2" fill="#EFBF53"/><circle cx="78" cy="76" r="2" fill="#EFBF53"/><circle cx="80" cy="26" r="1.4" fill="#fff"/></svg>';
 const op=document.getElementById('opener'),pk=document.getElementById('pk'),box=document.getElementById('cards'),tap=document.getElementById('tap'),cap=document.getElementById('capt'),hint=document.getElementById('hint');
 let cards=[],pick=[],k=0;
-const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=()=>{try{const u=new Uint32Array(1);crypto.getRandomValues(u);return u[0]/4294967296}catch(e){return Math.random()}};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let seen=[];try{seen=JSON.parse(localStorage.getItem('pk_seen')||'[]')}catch(e){}
+const fresh=l=>{const f=l.filter(c=>!seen.includes(c.f));return f.length>=Math.min(3,l.length)?f:l};
 const cwv=()=>parseFloat(getComputedStyle(op).getPropertyValue('--cw'));
 function layout(){
   const W=op.clientWidth,cw=cwv(),n=cards.length;
@@ -752,11 +755,12 @@ function next(){
 }
 function deal(){
   box.innerHTML='';k=0;
-  const by=t=>ALL.filter(c=>c.r===t),one=t=>{const l=by(t);return l[Math.floor(Math.random()*l.length)]};
+  const by=t=>fresh(ALL.filter(c=>c.r===t)),one=t=>{const l=by(t);return l.length?l[Math.floor(rnd()*l.length)]:null};
   const cm=sh(by('Comum')).slice(0,3),un=one('Incomum');
-  let x=Math.random()*100,tier='Rara';for(const[t,p]of ODDS){if(x<p){tier=t;break}x-=p}
+  let x=rnd()*100,tier='Rara';for(const[t,p]of ODDS){if(x<p){tier=t;break}x-=p}
   const ti=ODDS.findIndex(o=>o[0]===tier);let rc=null;for(let i=ti;i>=0&&!rc;i--)rc=one(ODDS[i][0]);
   pick=[...cm,un,rc].filter(Boolean).map(c=>[c.f,c.n,c.r]);
+  seen=pick.map(p=>p[0]).concat(seen).slice(0,14);try{localStorage.setItem('pk_seen',JSON.stringify(seen))}catch(e){}
   cards=pick.map((p,i)=>{const d=document.createElement('div');d.className='tc'+(HIT(p[2])?' rare':p[2]==='Rara'?' holo':'');
     d.innerHTML=`<span class="in"><span class="b">${BACK}</span><span class="f" style="background-image:url(img/${p[0]})"></span></span>`;box.appendChild(d);return d});
   layout();requestAnimationFrame(()=>cards.forEach(c=>c.style.opacity=1));
