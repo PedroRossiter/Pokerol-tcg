@@ -209,7 +209,6 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <section class="hero" aria-labelledby="h-hero">
   <div class="wrap">
     <div>
-      <span class="tag"><b>Novo</b> Reinado Delta chegou na loja</span>
       <h1 id="h-hero">Pequenas felicidades em formato de <em>cartinha</em>.</h1>
       <p class="lead">Produtos Pokémon TCG lacrados e originais Copag, cartas avulsas selecionadas e uma comunidade que ama abrir booster tanto quanto você. Direto de Recife pra sua coleção.</p>
       <div class="cta">
@@ -606,7 +605,7 @@ let tt;function toast(t){$('#toastT').textContent=t;$('#toast').classList.add('o
 function orderText(){
   const lines=Object.entries(cart).map(([id,q])=>{const i=info(id);return '• '+q+'x '+i.n+' — '+i.s+' — '+brl(i.p*q)});
   const s=sub();
-  return 'Olá, Pokerol TCG! Quero fazer este pedido:\n\n'+lines.join('\n')+'\n\nSubtotal: '+brl(s)+'\n\nNome:\nCidade/CEP:\nForma de pagamento (Pix/cartão):';
+  return 'Olá, Pokerol TCG! Quero fazer este pedido:\n\n'+lines.join('\n')+'\n\nTotal: '+brl(s)+' (frete a combinar)\n\nNome:\nCidade/CEP:\nForma de pagamento (Pix/cartão):';
 }
 function renderCart(){
   $('#cartCount').textContent=count();
@@ -617,8 +616,8 @@ function renderCart(){
   const s=sub();
   if(view==='co'){
     const wa=WHATS?'<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+esc(WHATS.replace(/\D/g,''))+'?text='+encodeURIComponent(orderText())+'">'+ico('chat')+'Enviar no WhatsApp</a>':'';
-    body.innerHTML='<div class="co"><h3>Finalizar pedido</h3><p>Copie o pedido abaixo e envie pra Pokerol TCG pelo grupo da comunidade ou pelo Instagram. A loja confirma estoque, frete e a chave Pix.</p><label class="sr" for="otxt">Texto do pedido</label><textarea id="otxt" readonly>'+esc(orderText())+'</textarea></div>';
-    foot.innerHTML='<div class="co row">'+wa+'<button class="btn" type="button" id="copyBtn">'+ico('copy')+'<span>Copiar pedido</span></button><a class="btn pur" href="'+COMUNIDADE+'" target="_blank" rel="noopener">'+ico('users')+'Abrir comunidade no WhatsApp</a><a class="btn ghost" href="https://instagram.com/pokerol_tcg" target="_blank" rel="noopener">'+ico('ig')+'Chamar no Instagram</a><button class="back" type="button" id="backBtn">Voltar ao carrinho</button></div>';
+    body.innerHTML='<div class="co"><h3>Finalizar pedido</h3><p>Escolha onde mandar. A lista com os itens e valores já vai copiada: é só <b>colar</b> na conversa e enviar. A loja confirma estoque, frete e pagamento.</p><label class="sr" for="otxt">Texto do pedido</label><textarea id="otxt" readonly>'+esc(orderText())+'</textarea></div>';
+    foot.innerHTML='<div class="co row">'+wa+'<a class="btn" data-send href="https://ig.me/m/pokerol_tcg" target="_blank" rel="noopener">'+ico('ig')+'Enviar no Instagram</a><a class="btn pur" data-send href="'+COMUNIDADE+'" target="_blank" rel="noopener">'+ico('users')+'Enviar na comunidade (WhatsApp)</a><button class="btn ghost" type="button" id="copyBtn">'+ico('copy')+'<span>Só copiar o pedido</span></button><button class="btn ghost" type="button" id="backBtn">Voltar ao carrinho</button></div>';
     return;
   }
   body.innerHTML=ids.map(id=>{const i=info(id),q=cart[id];
@@ -639,6 +638,11 @@ $('#drw').addEventListener('click',async e=>{
   else if(t.dataset.rm){delete cart[t.dataset.rm];save();renderCart();$('#cartClose').focus()}
   else if(t.id==='goCo'){view='co';renderCart();$('#otxt').focus()}
   else if(t.id==='backBtn'){view='cart';renderCart();$('#goCo')?.focus()}
+  else if(t.hasAttribute('data-send')){
+    const txt=$('#otxt').value;let ok=false;
+    try{navigator.clipboard.writeText(txt);ok=true}catch(err){try{const ta=$('#otxt');ta.focus();ta.select();ok=document.execCommand('copy')}catch(e2){}}
+    toast(ok?'Pedido copiado! Cole na conversa e envie':'Copie o texto do pedido e cole na conversa');
+  }
   else if(t.id==='copyBtn'){
     const ta=$('#otxt');let ok=false;
     try{await navigator.clipboard.writeText(ta.value);ok=true}catch(err){
