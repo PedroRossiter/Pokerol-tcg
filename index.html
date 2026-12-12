@@ -112,6 +112,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
         <svg class="i"><use href="#i-bag"/></svg><span class="t">Carrinho</span><span class="n" id="cartCount">0</span>
       </button>
     </div>
+    <div class="navrow">
     <nav class="nav" aria-label="Categorias">
       <a href="#produtos" data-cat="bb">Booster Box</a>
       <a href="#produtos" data-cat="etb">Elite Trainer Box</a>
@@ -122,6 +123,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
       <a href="#avulsas">Cartas avulsas</a>
       <a href="#produtos" data-cat="pre" class="pre">Pré-venda</a>
     </nav>
+    <div class="thm" role="group" aria-label="Tema">
+      <button type="button" data-th="light" aria-label="Modo claro" title="Modo claro"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+      <button type="button" data-th="dark" aria-label="Modo escuro" title="Modo escuro"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+    </div>
   </div>
 </header>
 
@@ -816,5 +822,22 @@ h1,h2,h3,.pk .ttl,.pk .tcg,.pk .pill{font-weight:400!important;letter-spacing:-.
 .pk .ttl{font-size:38px}
 .pr .v,.lr .pv,.bdg span,.metas .n,.ftr h4,.tot.pix span:last-child,.ci .im.ph{font-weight:400!important}
 </style>
+<style>
+.navrow{display:flex;align-items:center;gap:12px}.navrow .nav{flex:1;min-width:0}
+.thm{display:flex;flex:none;border:2px solid var(--edge);border-radius:3px;margin-bottom:10px;overflow:hidden}
+.thm button{width:40px;height:36px;display:grid;place-items:center;border:0;background:var(--card);color:var(--mut);cursor:pointer}
+.thm button+button{border-left:2px solid var(--edge)}
+.thm button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.thm svg.i{width:19px;height:19px}
+:root[data-theme=dark] .hero{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 32px,var(--lav)!important}
+</style>
+<script>{
+const R=document.documentElement,bs=document.querySelectorAll('.thm button');
+const cur=()=>R.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const sync=()=>bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===cur()));
+try{const t=localStorage.getItem('pk_theme');if(t)R.dataset.theme=t}catch(e){}
+bs.forEach(b=>b.addEventListener('click',()=>{R.dataset.theme=b.dataset.th;try{localStorage.setItem('pk_theme',b.dataset.th)}catch(e){}sync()}));
+sync();
+}</script>
 </body>
 </html>
