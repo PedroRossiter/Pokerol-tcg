@@ -67,12 +67,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .ann a{color:var(--yel);font-weight:800}
 @media(max-width:640px){.ann .hide-s{display:none}}
 </style>
-<div class="ann" role="region" aria-label="Avisos">
-  <div class="wrap">
-    <span><svg class="i"><use href="#i-pix"/></svg>5% de desconto pagando no Pix</span>
-    <span class="hide-s"><svg class="i"><use href="#i-gift"/></svg>Sorteios toda meta da comunidade — <a href="#comunidade">ver metas</a></span>
-  </div>
-</div>
+
 
 <!-- Cabeçalho -->
 <style>
@@ -260,7 +255,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   <div class="wrap">
     <ul>
       <li><div class="ic"><svg class="i"><use href="#i-seal"/></svg></div><div><b>Lacrados originais</b><span>Produtos oficiais Copag em português</span></div></li>
-      <li><div class="ic"><svg class="i"><use href="#i-pix"/></svg></div><div><b>5% off no Pix</b><span>Desconto aplicado no pedido</span></div></li>
+      <li><div class="ic"><svg class="i"><use href="#i-pix"/></svg></div><div><b>Pix ou cartão</b><span>Pagamento combinado direto com a loja</span></div></li>
       <li><div class="ic"><svg class="i"><use href="#i-box"/></svg></div><div><b>Embalagem segura</b><span>Caixa reforçada, cartas em top loader</span></div></li>
       <li><div class="ic"><svg class="i"><use href="#i-users"/></svg></div><div><b>Comunidade</b><span>Sorteios, trocas e aberturas juntos</span></div></li>
     </ul>
@@ -453,7 +448,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
       <div>
         <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="Logo Pokerol TCG" width="52" height="52"><span class="wm"><span><span class="p">poke</span><span class="r">rol</span></span><small>TCG</small></span></a>
         <p>Colecionando pequenas felicidades em formato de cartinha. Loja de Pokémon TCG em Recife-PE, com envio para todo o Brasil.</p>
-        <div class="pay"><span>Pix com 5% off</span><span>Recife-PE</span><span>@pokerol_tcg</span></div>
+        <div class="pay"><span>Pix e cartão</span><span>Recife-PE</span><span>@pokerol_tcg</span></div>
       </div>
       <div><h4>Loja</h4><ul><li><a href="#produtos" data-cat="bb">Booster Box</a></li><li><a href="#produtos" data-cat="etb">Elite Trainer Box</a></li><li><a href="#produtos" data-cat="bl">Boosters &amp; Blisters</a></li><li><a href="#produtos" data-cat="dk">Decks</a></li><li><a href="#avulsas">Cartas avulsas</a></li></ul></div>
       <div><h4>Comunidade</h4><ul><li><a href="https://chat.whatsapp.com/JVXX0EC6Zky3NxJ5foJo2R" target="_blank" rel="noopener">Grupo no WhatsApp</a></li><li><a href="#comunidade">Metas de sorteio</a></li><li><a href="https://vt.tiktok.com/ZSb12eycR/?page=TikTokShop" target="_blank" rel="noopener">TikTok Shop</a></li></ul></div>
@@ -559,14 +554,14 @@ const C=[
  {k:'gren',n:'Greninja ex',no:'214/167',r:'SIR',set:'Mascarada Crepuscular',ab:'TWM',img:'carta-greninja-ex-mascarada-crepuscular.jpg',p:330},
  {k:'mew',n:'Mew ex',no:'205/165',r:'Hyper Rare',set:'Escarlate e Violeta 151',ab:'MEW',img:'carta-mew-ex-151.jpg',p:115},
  {k:'gard',n:'Gardevoir ex',no:'245/198',r:'SIR',set:'Escarlate e Violeta',ab:'SVI',img:'carta-gardevoir-ex-escarlate-violeta.jpg',p:95},
- {k:'syl',n:'Sylveon ex',no:'156/131',r:'SIR',set:'Evoluções Prismáticas',ab:'PRE',p:1390},
- {k:'iono',n:'Iono',no:'269/193',r:'SIR',set:'Evoluções em Paldea',ab:'PAL',p:420},
- {k:'ray',n:'Rayquaza VMAX',no:'218/203',r:'Alt Art',set:'Céus em Evolução',ab:'EVS',p:3150},
- {k:'gira',n:'Giratina V',no:'186/196',r:'Alt Art',set:'Origem Perdida',ab:'LOR',p:2290},
- {k:'lugia',n:'Lugia V',no:'186/195',r:'Alt Art',set:'Tempestade Prateada',ab:'SIT',p:1240},
- {k:'charm',n:'Charmander',no:'168/165',r:'Illustration Rare',set:'Escarlate e Violeta 151',ab:'MEW',p:120},
- {k:'squi',n:'Squirtle',no:'170/165',r:'Illustration Rare',set:'Escarlate e Violeta 151',ab:'MEW',p:95},
- {k:'bulba',n:'Bulbasaur',no:'166/165',r:'Illustration Rare',set:'Escarlate e Violeta 151',ab:'MEW',p:85}
+ {k:'syl',n:'Sylveon ex',no:'156/131',r:'SIR',set:'Evoluções Prismáticas',ab:'PRE',img:'s-sylveon-ex.jpg',p:1390},
+ {k:'iono',n:'Iono',no:'269/193',r:'SIR',set:'Evoluções em Paldea',ab:'PAL',img:'s-iono-sir.jpg',p:420},
+ {k:'ray',n:'Rayquaza VMAX',no:'218/203',r:'Alt Art',set:'Céus em Evolução',ab:'EVS',img:'s-rayquaza-vmax.jpg',p:3150},
+ {k:'gira',n:'Giratina V',no:'186/196',r:'Alt Art',set:'Origem Perdida',ab:'LOR',img:'s-giratina-v.jpg',p:2290},
+ {k:'lugia',n:'Lugia V',no:'186/195',r:'Alt Art',set:'Tempestade Prateada',ab:'SIT',img:'s-lugia-v.jpg',p:1240},
+ {k:'charm',n:'Charmander',no:'168/165',r:'Illustration Rare',set:'Escarlate e Violeta 151',ab:'MEW',img:'s-charmander-ir.jpg',p:120},
+ {k:'squi',n:'Squirtle',no:'170/165',r:'Illustration Rare',set:'Escarlate e Violeta 151',ab:'MEW',img:'s-squirtle-ir.jpg',p:95},
+ {k:'bulba',n:'Bulbasaur',no:'166/165',r:'Illustration Rare',set:'Escarlate e Violeta 151',ab:'MEW',img:'s-bulbasaur-ir.jpg',p:85}
 ];
 const cByK=Object.fromEntries(C.map(x=>[x.k,x]));
 const CF={NM:1,SP:.84,MP:.68},LF={EN:1,PT:.9,JP:.78};
@@ -605,7 +600,7 @@ let tt;function toast(t){$('#toastT').textContent=t;$('#toast').classList.add('o
 function orderText(){
   const lines=Object.entries(cart).map(([id,q])=>{const i=info(id);return '• '+q+'x '+i.n+' — '+i.s+' — '+brl(i.p*q)});
   const s=sub();
-  return 'Olá, Pokerol TCG! Quero fazer este pedido:\n\n'+lines.join('\n')+'\n\nSubtotal: '+brl(s)+'\nNo Pix (5% off): '+brl(s*(1-PIX))+'\n\nNome:\nCidade/CEP:\nForma de pagamento (Pix/cartão):';
+  return 'Olá, Pokerol TCG! Quero fazer este pedido:\n\n'+lines.join('\n')+'\n\nSubtotal: '+brl(s)+'\n\nNome:\nCidade/CEP:\nForma de pagamento (Pix/cartão):';
 }
 function renderCart(){
   $('#cartCount').textContent=count();
@@ -623,7 +618,7 @@ function renderCart(){
   body.innerHTML=ids.map(id=>{const i=info(id),q=cart[id];
     const im=i.img?'<img src="'+esc(i.img)+'" alt="">':esc(i.ab);
     return '<div class="ci"><div class="im '+(i.img?i.cls:'ph')+'">'+im+'</div><div><b>'+esc(i.n)+'</b><span class="s">'+esc(i.s)+'</span><div><div class="qty"><button type="button" data-dec="'+esc(id)+'" aria-label="Diminuir quantidade">'+ico('minus')+'</button><span aria-live="polite">'+q+'</span><button type="button" data-inc="'+esc(id)+'" aria-label="Aumentar quantidade">'+ico('plus')+'</button></div></div></div><div class="rt"><span class="v">'+brl(i.p*q)+'</span><button class="rm" type="button" data-rm="'+esc(id)+'">Remover</button></div></div>'}).join('');
-  foot.innerHTML='<div class="tot"><span>Subtotal ('+count()+' '+(count()>1?'itens':'item')+')</span><span>'+brl(s)+'</span></div><div class="tot"><span>Frete</span><span>a combinar</span></div><div class="tot pix"><span>No Pix (5% off)</span><span>'+brl(s*(1-PIX))+'</span></div><button class="btn" type="button" id="goCo">Finalizar pedido '+ico('arrow')+'</button>';
+  foot.innerHTML='<div class="tot"><span>Subtotal ('+count()+' '+(count()>1?'itens':'item')+')</span><span>'+brl(s)+'</span></div><div class="tot"><span>Frete</span><span>a combinar</span></div><div class="tot pix"><span>Total</span><span>'+brl(s)+'</span></div><button class="btn" type="button" id="goCo">Finalizar pedido '+ico('arrow')+'</button>';
 }
 let lastFocus;
 function openCart(){lastFocus=document.activeElement;renderCart();$('#drw').classList.add('on');$('#ov').classList.add('on');$('#drw').setAttribute('aria-hidden','false');setTimeout(()=>$('#cartClose').focus(),50)}
@@ -668,7 +663,7 @@ function renderProducts(){
   if(pq){const q=norm(pq);r=r.filter(p=>norm(p.n+' '+p.col).includes(q))}
   const s=$('#psort').value;
   if(s==='asc')r=[...r].sort((a,b)=>a.p-b.p);if(s==='desc')r=[...r].sort((a,b)=>b.p-a.p);if(s==='az')r=[...r].sort((a,b)=>a.n.localeCompare(b.n,'pt'));
-  $('#pgrid').innerHTML=r.length?r.map(p=>'<article class="pc"><div class="ph"><div class="bdg">'+p.b.map(b=>'<span class="'+b+'">'+BL[b]+'</span>').join('')+'</div><img src="img/'+esc(p.img)+'" alt="'+esc(p.n)+'" loading="lazy"></div><div class="bd"><span class="col">'+esc(p.col)+'</span><h3>'+esc(p.n)+'</h3><div class="pr"><div><div class="v">'+brl(p.p)+'</div><div class="x"><b>'+brl(p.p*(1-PIX))+'</b> no Pix</div></div><button class="add" type="button" data-add="p:'+esc(p.id)+'" aria-label="Adicionar '+esc(p.n)+' ao carrinho">'+ico('plus')+'<span class="al">Adicionar</span></button></div></div></article>').join('')
+  $('#pgrid').innerHTML=r.length?r.map(p=>'<article class="pc"><div class="ph"><div class="bdg">'+p.b.map(b=>'<span class="'+b+'">'+BL[b]+'</span>').join('')+'</div><img src="img/'+esc(p.img)+'" alt="'+esc(p.n)+'" loading="lazy"></div><div class="bd"><span class="col">'+esc(p.col)+'</span><h3>'+esc(p.n)+'</h3><div class="pr"><div><div class="v">'+brl(p.p)+'</div></div><button class="add" type="button" data-add="p:'+esc(p.id)+'" aria-label="Adicionar '+esc(p.n)+' ao carrinho">'+ico('plus')+'<span class="al">Adicionar</span></button></div></div></article>').join('')
   :'<div class="empty">Nenhum produto encontrado'+(pq?' para “'+esc(pq)+'”':'')+'. <button class="btn ghost" type="button" id="pclr" style="margin-top:12px">Limpar busca</button></div>';
 }
 function setCat(k){pcat=k;renderTabs();renderProducts()}
@@ -692,7 +687,7 @@ function renderCards(){
   const show=r.slice(0,climit);
   $('#clist').innerHTML=show.length?show.map(l=>{const c=cByK[l.k];
     const th=c.img?'<button class="th" type="button" data-zoom="'+esc(c.img)+'" data-alt="'+esc(c.n+' '+c.no)+'" aria-label="Ampliar '+esc(c.n)+'"><img src="img/'+esc(c.img)+'" alt="" loading="lazy"></button>':'<div class="th ph" aria-hidden="true">'+esc(c.ab)+'</div>';
-    return '<div class="lr" role="row">'+th+'<div class="nm" role="cell"><b>'+esc(c.n)+'</b><span>'+esc(c.no)+' · '+esc(c.r)+'</span></div><div class="cl" role="cell">'+esc(c.set)+'</div><div class="cd" role="cell"><span class="pill '+l.cd+'" title="'+({NM:'Near Mint',SP:'Slightly Played',MP:'Moderately Played'})[l.cd]+'">'+l.cd+'</span></div><div class="lg" role="cell" title="'+LGN[l.lg]+'">'+l.lg+'</div><div class="st" role="cell">'+l.q+' un.</div><div class="mm"><span class="pill '+l.cd+'">'+l.cd+'</span><span class="lg">'+l.lg+'</span><span class="st" style="display:inline;font-size:12.5px;color:var(--mut)">'+esc(c.ab)+' · '+l.q+' un.</span></div><div class="pv" role="cell">'+brl(l.p)+'<small>'+brl(l.p*(1-PIX))+' no Pix</small></div><button class="add" type="button" data-add="c:'+esc(l.id)+'" aria-label="Adicionar '+esc(c.n)+' '+l.cd+' '+l.lg+' ao carrinho">'+ico('plus')+'</button></div>'}).join('')
+    return '<div class="lr" role="row">'+th+'<div class="nm" role="cell"><b>'+esc(c.n)+'</b><span>'+esc(c.no)+' · '+esc(c.r)+'</span></div><div class="cl" role="cell">'+esc(c.set)+'</div><div class="cd" role="cell"><span class="pill '+l.cd+'" title="'+({NM:'Near Mint',SP:'Slightly Played',MP:'Moderately Played'})[l.cd]+'">'+l.cd+'</span></div><div class="lg" role="cell" title="'+LGN[l.lg]+'">'+l.lg+'</div><div class="st" role="cell">'+l.q+' un.</div><div class="mm"><span class="pill '+l.cd+'">'+l.cd+'</span><span class="lg">'+l.lg+'</span><span class="st" style="display:inline;font-size:12.5px;color:var(--mut)">'+esc(c.ab)+' · '+l.q+' un.</span></div><div class="pv" role="cell">'+brl(l.p)+'</div><button class="add" type="button" data-add="c:'+esc(l.id)+'" aria-label="Adicionar '+esc(c.n)+' '+l.cd+' '+l.lg+' ao carrinho">'+ico('plus')+'</button></div>'}).join('')
   :'<div class="empty" style="border:0;border-radius:0">Nenhuma carta com esses filtros. Pergunte na comunidade — a gente procura pra você.</div>';
   $('#cmore').hidden=r.length<=climit;
 }
