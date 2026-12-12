@@ -829,6 +829,14 @@ h1,h2,h3,.pk .ttl,.pk .tcg,.pk .pill{font-weight:400!important;letter-spacing:-.
 .thm button+button{border-left:2px solid var(--edge)}
 .thm button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .thm svg.i{width:19px;height:19px}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+html.fade,html.fade *{transition:background-color .45s ease,color .45s ease,border-color .45s ease!important}
+.thm button.spin[data-th=light] svg{animation:sunspin .6s cubic-bezier(.3,.7,.3,1)}
+.thm button.spin[data-th=dark] svg{animation:moonswing .6s cubic-bezier(.3,.7,.3,1)}
+@keyframes sunspin{from{transform:rotate(-90deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes moonswing{0%{transform:rotate(40deg) scale(.4);opacity:0}60%{transform:rotate(-12deg) scale(1.1);opacity:1}100%{transform:none}}
+.thm button[aria-pressed=true]{transition:background .3s,color .3s}
 :root[data-theme=dark] .hero{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 32px,var(--lav)!important}
 </style>
 <script>{
@@ -836,7 +844,16 @@ const R=document.documentElement,bs=document.querySelectorAll('.thm button');
 const cur=()=>R.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 const sync=()=>bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===cur()));
 try{const t=localStorage.getItem('pk_theme');if(t)R.dataset.theme=t}catch(e){}
-bs.forEach(b=>b.addEventListener('click',()=>{R.dataset.theme=b.dataset.th;try{localStorage.setItem('pk_theme',b.dataset.th)}catch(e){}sync()}));
+const apply=t=>{R.dataset.theme=t;try{localStorage.setItem('pk_theme',t)}catch(e){}sync()};
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+bs.forEach(b=>b.addEventListener('click',()=>{
+  const t=b.dataset.th;if(t===cur())return;
+  b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');
+  if(!document.startViewTransition||still.matches){R.classList.add('fade');apply(t);setTimeout(()=>R.classList.remove('fade'),500);return}
+  const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  const vt=document.startViewTransition(()=>apply(t));
+  vt.ready.then(()=>R.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:650,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+}));
 sync();
 }</script>
 </body>
